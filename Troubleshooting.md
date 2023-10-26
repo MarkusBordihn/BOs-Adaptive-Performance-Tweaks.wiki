@@ -14,9 +14,9 @@ If you're encountering issues with the mod, creating a debug log can greatly ass
 
 1. Load the world where the problem occurs.
 2. Ensure you have operator privileges to use debug commands.
-3. Depending on the module you're having issues with, run /aptweaks debug core true, /aptweaks debug spawn true, or /aptweaks debug items true.
+3. Depending on the module you're having issues with, run `/aptweaks debug core true`, `/aptweaks debug spawn true`, or `/aptweaks debug items` true.
 4. Explore the world and attempt to reproduce the issue.
-5. Once done, run /aptweaks debug core false, /aptweaks debug spawn true, or /aptweaks debug items true to disable the relevant module's debug mode.
+5. Once done, run `/aptweaks debug core false`, `/aptweaks debug spawn true`, or `/aptweaks debug items true` to disable the relevant module's debug mode.
 6. Exit the world and close the game.
 7. Locate and share the debug.log file from your logs folder. This file contains entries related to the issue like:
 
@@ -35,6 +35,38 @@ Additionally, it provides clarity on whether specific monsters and items were pe
 
 It's worth noting that certain mods deviate from the standard spawn events and essentially 'bypass' them.
 This can lead to overpopulation issues, as these mods replace the potential spawns of 'blocked' mobs without any limitations.
+
+## No Mobs are spawning after removing Adaptive Performance Tweaks: Spawn Module ?
+
+If you have removed Adaptive Performance Tweaks: Spawn Module and no mobs are spawning anymore, this could have several reasons.
+The most common reason is that other mods modified the chunk data and modified / removed the spawn entries from the chunk data for optimization reasons.
+
+The Adaptive Performance Tweaks: Spawn module is only blocking the spawn events itself and is not modifying the chunk data.
+This means if you remove Adaptive Performance Tweaks: Spawn module, the spawn events are not blocked anymore, but the chunk data could be still modified by other mods.
+
+Note: For this reason it is important to disable all kind of optimization mods before you using any kind of pre-chunk-generator.
+After the pre-chunk-generator has finished, you can re-enable the optimization mods again.
+
+We try to mitigate this issue by allow the spawn events every x chunks to ensure that each chunk has at least one unblocked spawn event.
+But we can't cover all use cases and control all mods behaviour, so it could happen that the relevant spawn chunk data are modified.
+
+In the case that you have removed Adaptive Performance Tweaks and no mobs are spawning anymore, you could try the following steps:
+
+- Make sure that `/gamerule doMobSpawning` for natural spawning is enabled.
+- Temporary increase the view distance
+- Switch between peaceful, hardcore and normal mode which will trigger a recalculation of the spawn events.
+- Edit the world and use the 'Optimize World' option to regenerate / cleanup the chunks.
+
+### Regenerate Chunks
+
+If the above steps are not working, you could try to regenerate the affected chunks.
+
+- First create a new backup of your world and only work on the backup.
+- In the case you use a pre-chunk-generator check their documentation if they are offering an option to refresh / regenerate the chunks.
+- Use a world editor like [MCA Selector](https://github.com/Querz/mcaselector) to regenerate untouched chunks.
+
+Most world editors have an option to automatically select all chunks which are not modified by the player or only used for 1-2 minutes.
+Please keep in mind to only select the chunks which are not modified by the player, otherwise you will lose all changes in the selected chunks.
 
 ## How to report a bug
 
