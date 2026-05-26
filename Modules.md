@@ -1,151 +1,302 @@
-# Modules ⚙️
+# Modules and Features 🧩
 
-Enhance your gameplay with our specialized modules, each designed to optimize your Minecraft
-experience. These modules are tailored to specific needs, all sharing a common core for seamless
-integration.
+> ⚠️ **12.x uses one unified mod.**
+> This page keeps the word "modules" because many players still search for it, but in 12.x these
+> are feature groups inside one shared mod, not separate downloads.
 
-## Core 🔩
+This page explains what each feature group does in plain language.
+If you want installation help first, go to [How To Use](HowToUse).
 
-The essential backbone of all adaptive performance tweaks modules, the core provides a unified API,
-monitoring functions, events, and commands.
-It's required and automatically installed when you choose any of the other modules.
+## Server Load Control ⚙️
 
-## Game Rules 🔀
+These features react directly to server pressure and try to keep tick time under control.
 
-Fine-tune your gaming experience with automatic adjustments to random tick speed, entity cramming,
-raids, patrols, trader interactions, and insomnia settings.
-These optimizations respond dynamically to the server load, ensuring a balanced gameplay
-environment.
+### Spawn
 
-### Game Rule Optimizations 🔀
+**What it does**
+Limits mob pressure with load-aware rules, configurable presets, and player-aware spawn handling.
 
-Automatically adjust game rules like the random tick speed, entity cramming, raids, patrol, trader
-and insomnia based on the current server load.
+**When you notice it**
+On mob-heavy servers, exploration-heavy packs, farms, or dimensions where spawns grow faster than
+the server can handle.
 
-| Supported Game Rule        |
-|----------------------------|
-| blockExplosionDropDecay    |
-| disableElytraMovementCheck |
-| disableRaids               |
-| doInsomnia                 |
-| doPatrolSpawning           |
-| doTraderSpawning           |
-| doVinesSpread              |
-| doWardenSpawning           |
-| maxEntityCramming          |
-| mobExplosionDropDecay      |
-| randomTickSpeed            |
-| tntExplosionDropDecay      |
+**Who should care**
+Almost everyone running a bigger server or modpack.
 
-## Item Clustering and Garbage Cleanup ✨🗑️
+**Safe by default?**
+Yes. This is one of the core 12.x features and one of the best first tools to tune.
 
-Say goodbye to cluttered worlds! Our mod intelligently clusters fallen blocks and experience orbs,
-optimizing server performance. Items are automatically cleaned up based on server load, enhancing
-gameplay without compromising server stability.
+**Main config**
+`config/adaptive_performance_tweaks/spawn.cfg`
+Detailed behavior: `config/adaptive_performance_tweaks/spawn_presets/`
 
-Experience orbs are intelligently managed, preventing lag caused by large monster farms or neglected
-items. They are clustered within a specific range and combined for efficiency. All optimizations
-occur server-side, eliminating the need for custom items.
+**How it works**
 
-## Player 👨‍👩‍👧‍👦
+- Uses load-based pass rates for natural spawns
+- Applies per-player, per-world, per-server, and optional per-chunk limits
+- Can favor the player-relevant area instead of wasting effort on far-away spawn pressure
+- Can give controlled bonuses to special spawn types such as structure or event spawns
+- Supports datapack or server-local preset JSON files for detailed behavior
 
-Bid farewell to long waiting times! Reduce player login delays and safeguard players during the
-transition from login to active gameplay.
-This mod ensures a seamless login experience and protects players from unexpected mob attacks.
+**Plain-language note**
+This is not only "block more mobs."
+It is more like a traffic controller that decides which spawn pressure still helps gameplay and
+which pressure mostly creates lag.
 
-### Child Player Protection 🛡️🐨
+### Game Rules
 
-Playing together with less experience player or child's could be a challenge to find the right
-balance for all players.
-Just add the child player names to the configuration and additional define how much hurt damage
-should be decreased and if any attack damage should be increased for them.
-This allows to more enjoying the game even if you are playing in hardcore mode or with less
-experience players or child's.
+**What it does**
+Adjusts selected gamerules automatically when load rises.
 
-## Spawn Control and Spawner Optimization 👻📦
+**When you notice it**
+When random ticking, cramming, raids, patrols, insomnia, or similar world activity starts adding
+unnecessary pressure.
 
-Enhance your world's dynamics with optimized mob spawns. Entities are limited within the player's
-view area, ensuring a balanced distribution without compromising player experience. Entities beyond
-a specific distance won't spawn until you approach, maintaining a fluid gameplay experience.
+**Who should care**
+Server owners who want softer automatic reactions instead of manually changing gamerules during lag.
 
-### Optimized Mob Spawn Calculations 👾
+**Safe by default?**
+Yes, for most servers.
 
-Mob spawns are limited to a specific view area of the player which allows a better distribution and
-lowers the numbers of entities without a visible effect for the user.
-_Example: If you are walking on the surface entities below a specific distance / which are currently
-not reachable will not be spawn until you are closer to them._
+**Main config**
+`config/adaptive_performance_tweaks/gamerules.cfg`
 
-### Spawn Control 👻
+**Extra note**
+`randomTickSpeed` can be forced down immediately during player login and same-dimension teleports
+to reduce short chunk-load spikes. It only ramps back up when server load is below `NORMAL`, and
+it never rises above the lower of the server's starting gamerule value and the APTweaks config
+limit.
 
-The mod includes a basic spawn control to define the max. number of entity types per player and
-world with some predefined settings for specific mods.
-This includes a denied and allow list to disable specific mobs completely or to exclude them from
-the
-optimization.
+### Adaptive Simulation Distance
 
-The spawn-rate is calculated on the following formula:
+**What it does**
+Reduces simulation distance when the server is under pressure, then allows higher values again when
+things calm down. It can also temporarily clamp down harder during heavy exploration.
 
-```math
-Number Of players * Max Number Of Entity * Server Load * Game Difficulty
-```
+**When you notice it**
+On servers where ticking too many chunks at once causes lag.
 
-You can add your own custom basic spawn control over
-the `adaptive_performance_tweaks/spawn/CustomSpawn.toml` config file.
+**Who should care**
+Server owners with exploration-heavy worlds or large active areas.
 
-**Note: Playing in the game difficulty HARD could exceed the max number of hostile entity from the
-config file by max. 2x.**
+**Safe by default?**
+Yes. It is adaptive and usually less disruptive than a permanently low setting.
 
-You could also get an overview of all currently loaded monster over `/aptweaks monster`.
+**Main config**
+`config/adaptive_performance_tweaks/sim_distance.cfg`
 
-### Spawner Optimization 📦
+**Extra note**
+Movement-aware throttling is tied to heavier exploration and higher load. It is meant to soften
+temporary spikes, not to act like a hard border or movement blocker.
 
-Keeps track of the current number of loaded spawner and perform smaller optimization.
-You could also get an overview of all currently loaded spawners over `/aptweaks spawner`.
+Player login and same-dimension teleports also trigger an immediate temporary warmup reduction to
+the configured minimum simulation distance. Recovery only happens below `NORMAL` load, and the
+feature will never raise simulation distance above the server's starting simulation-distance value.
 
-### Config file 🗄️
+### Adaptive View Distance
 
-With the config file you can disable / enable each of these individual features and adjust the
-relevant list of affected mobs.
+**What it does**
+Lowers chunk view distance under load.
 
-## Automatic Server Bundle and Mod Cleanup 👾
+**When you notice it**
+Mostly on servers that are already struggling because large visible areas are expensive.
 
-Simplify your modding experience! Automatically disable incompatible or unnecessary mods on the
-server side.
-Say goodbye to the hassle of managing separate server and client mod packs.
-Our mod also cleans up duplicate files, eliminating confusion and ensuring seamless gameplay.
+**Who should care**
+Admins who have measured a clear view-distance problem and want an extra safety valve.
 
-Note: This mod is renaming / moving your mod files, for this reason it is important that you have
-regular backups in place.
-I will do my best to implement corresponding safety features to avoid possible issues, but I'm not
-able to cover all use cases.
+**Safe by default?**
+Advanced and opt-in. It is disabled by default.
 
-### Automatic Server Bundle (one mod pack for client/server) 👾
+**Main config**
+`config/adaptive_performance_tweaks/view_distance.cfg`
 
-This mod automatically disable mods which are incompatible or not needed on the server side.
-There is no longer the need to have a separated "server" and "client" mod pack only for the mods.
+### AI Throttling
 
-### Automatic Mod Cleanup 👾
+**What it does**
+Reduces how often far-away mobs run AI checks during medium or higher load.
 
-This mod automatically clean up duplicated files, by removing older versions.
-This is helpful to avoid duplication issues and manual deleting of older versions.
+**When you notice it**
+When lots of distant mobs exist and mob AI itself becomes a meaningful part of server cost.
 
-### Total Start Time Logging ⏱️
+**Who should care**
+Admins of large mob-heavy servers who still need more protection after spawn tuning.
 
-Measure and logs the total start time of the client and server inside the log.
-This makes it ideal to optimize the loading time of mods packs without using a manual stop clock.
+**Safe by default?**
+Advanced and opt-in. It is disabled by default.
 
-### How to use the mod ?
+**Main config**
+`config/adaptive_performance_tweaks/ai_throttle.cfg`
 
-Just add the mod to your mod pack and during the start on a Minecraft Client or a Minecraft Server
-it will automatically optimize the mods in the mod folder.
+### Chunk Generation Throttle
 
-If the mod is used on a server all client related mods will be automatically renamed to "
-???.client".
-The mod is mostly helpful if it is used on the server and the client side.
+**What it does**
+Slows chunk generation processing under load by skipping more work ticks.
 
-### Example Mod Pack
+**When you notice it**
+During heavy exploration, teleporting, pregenerated-world gaps, or packs with expensive worldgen.
 
-If you want to see this mod in action, please take a look at
-the [Reference Mod Pack][example-mod-pack].
+**Who should care**
+Admins whose lag is tied to chunk generation rather than entity pressure.
 
-[example-mod-pack]: https://www.curseforge.com/minecraft/modpacks/bos-adventure-world
+**Safe by default?**
+Advanced and opt-in. It is disabled by default.
+
+**Main config**
+`config/adaptive_performance_tweaks/chunk_gen_throttle.cfg`
+
+### Monitoring
+
+**What it does**
+Writes regular performance summaries to the server log.
+
+**When you notice it**
+Mostly while diagnosing issues, balancing configs, or comparing changes between builds.
+
+**Who should care**
+Server owners, testers, and modpack developers who want better visibility.
+
+**Safe by default?**
+Useful but optional. It is disabled by default to keep logs quieter.
+
+**Main config**
+`config/adaptive_performance_tweaks/monitoring.cfg`
+
+## Entity Cleanup ✨
+
+These features mainly reduce entity clutter after it already exists in the world.
+
+### Items
+
+**What it does**
+Merges and limits dropped item entities.
+
+**When you notice it**
+On farms, mob grinders, loot-heavy fights, or servers where dropped items pile up everywhere.
+
+**Who should care**
+Almost every server owner running mods or farms.
+
+**Safe by default?**
+Yes, with sensible deny-list protection for valuable items.
+
+**Main config**
+`config/adaptive_performance_tweaks/items.cfg`
+
+### Experience Orbs
+
+**What it does**
+Clusters nearby XP orbs into fewer entities.
+
+**When you notice it**
+Near farms, grinders, and boss rewards that create many separate orbs.
+
+**Who should care**
+Servers with farm-heavy gameplay or any pack that produces lots of XP.
+
+**Safe by default?**
+Yes.
+
+**Main config**
+`config/adaptive_performance_tweaks/experience_orbs.cfg`
+
+### Arrows
+
+**What it does**
+Removes excess stuck arrows while leaving active projectiles alone.
+
+**When you notice it**
+After long fights, mob farms, defensive setups, or worlds where arrows stay embedded for too long.
+
+**Who should care**
+Anyone seeing lots of old arrows remain in loaded areas.
+
+**Safe by default?**
+Yes. It focuses on stuck arrows, not flying arrows.
+
+**Main config**
+`config/adaptive_performance_tweaks/arrows.cfg`
+
+## Player Safety and Help 🛡️
+
+These features are less about raw TPS and more about smoothing rough edges for real players.
+
+### Player Login Protection
+
+**What it does**
+Gives players temporary invisibility and invulnerability when they join, until they move or the
+timeout ends.
+
+**When you notice it**
+When players used to log into danger, lag, or mob attacks before the world fully settled.
+
+**Who should care**
+Any multiplayer server, especially modded servers with slower login transitions.
+
+**Safe by default?**
+Yes.
+
+**Main config**
+`config/adaptive_performance_tweaks/player_login_protection.cfg`
+
+### Starter Protection
+
+**What it does**
+Automatically helps newer players below a chosen XP level with damage reduction and attack bonuses.
+
+**When you notice it**
+When new players join an established world and need a smoother early game.
+
+**Who should care**
+Community servers, family servers, and modpacks with a harsh opening phase.
+
+**Safe by default?**
+Yes, if you want the feature. It is straightforward to tune.
+
+**Main config**
+`config/adaptive_performance_tweaks/player_starter_protection.cfg`
+
+### Easy Child Mode
+
+**What it does**
+Lets you name specific players who should receive a gentler experience.
+
+**When you notice it**
+When younger or less experienced players share the same world as more advanced players.
+
+**Who should care**
+Family servers and mixed-skill groups.
+
+**Safe by default?**
+Yes, but it only matters if you actually add player names.
+
+**Main config**
+`config/adaptive_performance_tweaks/player_easy_child_mode.cfg`
+
+## Quick guidance by audience 👥
+
+### If you are a casual player
+
+Leave defaults alone first.
+APTweaks already does useful work before you change anything.
+
+### If you run a server
+
+Start with:
+
+- Spawn
+- Items
+- Experience Orbs
+- Arrows
+- Game Rules
+- Simulation Distance
+
+Only turn on advanced throttles if your logs, stats, or benchmark tell you they are needed.
+
+### If you build modpacks
+
+Focus especially on:
+
+- spawn presets
+- overlapping optimization mods
+- benchmark results
+- log-based monitoring during test cycles

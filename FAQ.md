@@ -1,52 +1,118 @@
-# 🙋 FAQ
+# FAQ 🙋
 
-## Is this a server side / client side mod❓
+## Is APTweaks a server-side or client-side mod?
 
-The optimization are happening directly on the server side, so you don't need it on the client side.
+APTweaks is mainly a **server-focused** optimization mod.
+Most users care about it on the server side because that is where the performance decisions happen.
 
-Only the mods optimization module should be installed on the client and server side to get the best
-results.
+12.x is published for multiple loaders, but the important gameplay behavior is still centered around
+server performance and server-managed entities.
 
-## Is this a Core Mod❓
+## Do I still need separate APTweaks modules?
 
-**No, this is no core mod.** Core mods directly modifying existing Minecraft or Forge
-implementations
-which affects all other mods implementations and game mechanics.
-For this reason core mods could cause crashes and incompatibility with the existing implementations
-and other mods.
-This mod is only using the existing API functionality and is not modifying any core implementation
-to be compatible with other mods and game mechanics as much as possible.
+No.
+That was the older 11.x-and-earlier model.
+APTweaks 12.x is one unified mod, not a set of individual gameplay downloads.
 
-## Will it affect other mods❓
+## What kind of lag does APTweaks help with?
 
-In some cases it could be needed to adjust the settings to your preferences but the default should
-be fine for most casual players.
+APTweaks is strongest when lag comes from:
 
-## What are the general performance gains❓
+- mob pressure
+- repeated spawn attempts
+- dropped items
+- XP orbs
+- stuck arrows
+- high chunk activity
+- servers that need adaptive behavior instead of one fixed limit
 
-In general this is hard to say, because it's depends on a lot of factors. In my case it helps me to
-run a server with about 170 mods.
-The mod will not help so much for extensive red stone constructions, custom spawner or other tasks
-which requires several ticks for the calculation.
+It is not the main fix for:
 
-## Will it work with pre-chunk generation mods like Chunk Pre-generator❓
+- heavy redstone logic
+- broken mod logic
+- disk or storage issues
+- world corruption
 
-In general, you should disable/remove any optimization mods (including this mod) during the
-pre-chunk
-generation process, because it could cause unknown side effects.
-After the pre-chunk generation processes you can safely re-enable the optimization mods again.
+## Should I enable every feature immediately?
 
-## Will it work with Performant, Clumps, Dynamic view, FPS reducer, FerriteCore and Spark❓
+Usually no.
+Defaults are the best first test because they already cover the most common cases.
 
-You should try to use as less as possible performance mods with overlapping features.
-Depending on your mod pack it could be that one works better than the other.
-For this reason it's important to test different kind of combination for your specific case.
+A good rule of thumb is:
 
-## Will it work with xyz❓
+1. Start with defaults.
+2. Tune spawn if mobs are the main issue.
+3. Tune item, orb, and arrow cleanup if entity clutter is the issue.
+4. Only enable advanced throttles if you still need more protection.
 
-I'm not able to test all possible mod combination, so you need to test this on your on own to find
-out.
+## What changed in 12.x compared to 11.x?
 
-## Help something is not working as expected❓
+The biggest visible change is the unified layout.
+You now get one codebase, one main mod, one shared config folder, and one command surface.
 
-If you have any issues, please check the [Troubleshooting](Troubleshooting.md) page first.
+The spawn system is also more flexible, especially around presets, load-aware handling, and
+compatibility-driven tracking or exclusion rules.
+
+## How do spawn presets work?
+
+Spawn presets are JSON files that describe how groups of entities should be handled.
+They can define:
+
+- allowed or denied entity lists
+- fallback limits per player, world, server, or chunk
+- different load factors by server load level
+- dimension filters
+- compatibility-focused tracking or exclusion hints
+
+APTweaks loads them from:
+
+- `config/adaptive_performance_tweaks/spawn_presets/`
+- `data/<namespace>/aptweaks/spawn_presets/`
+
+## Do I need to understand every spawn preset field?
+
+No.
+Most users only need to know where the files live and that they control detailed mob behavior.
+Modpack developers and advanced server owners are the main audience for deep preset editing.
+
+## Will APTweaks conflict with other optimization mods?
+
+Sometimes it can overlap with them.
+That does not always mean a hard crash, but it can mean duplicated behavior, weaker results, or
+more confusing tuning.
+
+Common overlap areas:
+
+- spawn limiting
+- AI throttling
+- item merging
+- XP orb merging
+- dynamic view or simulation distance
+
+When possible, avoid stacking several mods that try to solve the same exact problem.
+
+APTweaks tries to handle these conflicts automatically: features set to `auto` will detect known
+overlapping mods at startup and disable themselves, logging a warning so you know what was turned
+off and why. Forcing a feature to `true` bypasses this safety net.
+
+## How do I see what APTweaks is doing?
+
+Useful commands:
+
+- `/aptweaks status`
+- `/aptweaks load`
+- `/aptweaks stats`
+- `/aptweaks stats items`
+- `/aptweaks stats xp_orbs`
+- `/aptweaks stats arrows`
+- `/aptweaks stats reset`
+- `/aptweaks debug`
+- `/aptweaks benchmark`
+- `/aptweaks benchmark report`
+
+## Can I test whether APTweaks helps my server?
+
+Yes.
+APTweaks includes a built-in benchmark that compares a baseline phase against an active phase on
+the same setup.
+See [Benchmark](Benchmark) for the full workflow.

@@ -1,16 +1,55 @@
-# Welcome to the BOs-Adaptive-Performance-Tweaks wiki
+# Adaptive Performance Tweaks Wiki
 
-Adaptive Performance Tweaks (APTweaks) is a collection of Minecraft Forge server-side Mod which
-automatically adjust specific settings on the server to allow a more balanced TPS/FPS.
-The goal of this mod is to allow a smoother experience on a server with several (=> 180) Mods.
+> ⚠️ **This wiki is written for APTweaks 12.x.**
+> Older wiki revisions or outside guides may still describe the legacy 11.x modular setup and
+> should be treated as historical reference only.
+>
+> 🧪 **12.x is still in alpha.**
+> Back up your world and config files before updating between releases.
 
-This wiki is intended to provide additional information about the mod, how to use it and how to
-configure it.
-It's also a good starting point to get a better understanding how the mod works and how to use it
-for your specific needs.
+Adaptive Performance Tweaks (APTweaks) is a single optimization mod for Minecraft 1.20.1 that
+helps servers stay smooth under load.
+It is designed to react automatically when the server gets busy, instead of forcing one permanent
+configuration for every situation.
 
-A good starting point is the [How To Use](HowToUse) page which provides an overview about the mod
-and
-the different modules.
+## Who is this for? 👥
 
-If you want to report an issue please check the [Troubleshooting](Troubleshooting) page first.
+- **Players** who want fewer lag spikes without learning every technical detail
+- **Server owners** who want sensible defaults plus room to tune behavior later
+- **Modpack developers** who need one modern optimization layer that works across many entity-heavy
+  packs
+
+## What changed in 12.x? 🔄
+
+12.x replaces the old separate-module layout with one unified mod.
+That means one version line, one shared config folder, one command surface, and one main
+documentation set.
+
+## Start here 🚀
+
+- [How To Use](HowToUse) for installation, upgrade notes, config locations, and a simple tuning flow
+- [Modules](Modules) for a plain-language guide to each feature and what it actually does
+- [FAQ](FAQ) for compatibility, expectations, and common questions
+- [Troubleshooting](Troubleshooting) if something behaves differently than expected
+- [Benchmark](Benchmark) if you want real before/after numbers on your own server
+- [Versions](Versions) for the 12.x vs 11.x history and legacy notes
+
+## What APTweaks helps with ✨
+
+- Mob-heavy worlds and modpacks
+- Farms or events that create lots of item and XP entities
+- Exploration-heavy servers where chunk work becomes expensive
+- Cases where automatic adaptation is better than one hard fixed limit
+
+## What APTweaks does not replace 🧭
+
+APTweaks is not a magic fix for every kind of lag.
+If your problems come from redstone logic, storage issues, a broken mod, or corrupted world data,
+you may still need other investigation tools.
+
+## Main locations 📁
+
+- Config folder: `config/adaptive_performance_tweaks/`
+- Spawn presets: `config/adaptive_performance_tweaks/spawn_presets/`
+- Datapack presets: `data/<namespace>/aptweaks/spawn_presets/`
+- Main command: `/aptweaks`

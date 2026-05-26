@@ -1,85 +1,66 @@
-# Version History & Architecture Decisions
+# Versions and Legacy Notes 🔄
 
-## Version Overview
+## Important note
 
-| Version  | Minecraft | Mod Loader     | Distribution          | Status |
-|----------|-----------|----------------|-----------------------|--------|
-| **12.x** | 1.20.1    | Forge + Fabric | Single JAR per loader | Alpha  |
-| 11.x     | 1.20.1    | Forge only     | 6 separate modules    | Legacy |
-| 10.x     | 1.19.2    | Forge only     | Separate modules      | EOL    |
-| 9.x      | 1.18.2    | Forge only     | Separate modules      | EOL    |
+> ⚠️ **Current documentation targets APTweaks 12.x.**
+> If you open a wiki revision, guide, or copied setup note from **2025 or earlier**, there is a
+> good chance it still describes the older multi-module architecture.
 
----
+## Version overview
 
-## 12.x — Unified Mod (current)
+| Version  | Minecraft | Loader support          | Distribution style         | Status  |
+|----------|-----------|-------------------------|----------------------------|---------|
+| **12.x** | 1.20.1    | Forge, Fabric, NeoForge | One unified mod per loader | Current |
+| 11.x     | 1.20.1    | Forge only              | Separate APTweaks modules  | Legacy  |
+| 10.x     | 1.19.2    | Forge only              | Separate modules           | EOL     |
+| 9.x      | 1.18.2    | Forge only              | Separate modules           | EOL     |
 
-### What changed
+## What 12.x changed
 
-- **Single mod** — all features (spawn, game rules, items, XP orbs, view/sim distance, player
-  protection, monitoring) are packaged in one file
-- **Forge and Fabric support** — one codebase, two loader targets via the Common/Forge/Fabric
-  multi-project Gradle setup
-- **Pre-creation spawn check** — the core spawn optimization now intercepts before a Minecraft
-  entity ID is allocated (see below)
-- **Automated game tests** — 38 tests run on every build via `gradlew :Fabric:runGametest`
+12.x is the big architecture reset.
 
-### Why consolidate into one mod?
+Instead of separate downloads for core, spawn, gamerules, items, player, and bundle-style setups,
+12.x brings everything together into one modern codebase.
 
-**Community request.** The most common support question was "which modules do I need?". With six
-separate modules (core, spawn, gamerules, items, player, bundle) users frequently installed partial
-sets or left outdated versions of individual modules installed alongside a newer bundle.
+That gives users:
 
-**Simpler maintenance.** A single version number, single changelog, and single issue tracker.
-Cross-module feature interactions (e.g. spawn limits consulting server load from the core module)
-are now plain method calls instead of event buses across module boundaries.
+- one main mod instead of a small stack of jars
+- one shared config folder
+- one command tree under `/aptweaks`
+- easier testing and maintenance
+- clearer compatibility handling
 
-**Better automated testing.** Game tests require a running Minecraft server. With separate modules,
-each test environment had to load all modules anyway. Consolidation made the test harness
-straightforward and reliable.
+## What counts as legacy?
 
----
+Treat the following as legacy guidance unless it is clearly marked otherwise:
 
-## Pre-creation spawn check — technical explanation
-
-### 11.x behavior
-
-The 11.x spawn module listened to `EntityJoinLevelEvent` / `FinalizeSpawnEvent`. By the time these
-events fire, Minecraft has already:
-
-1. Allocated an entity ID
-2. Created the entity object in memory
-3. Added the entity to the level's entity tracker
-4. (For `EntityJoinLevelEvent`) registered the entity with chunk sections
-
-Cancelling the event at this point removes the entity, but the work of creating it has already been
-done.
-
-### 12.x behavior
-
-The 12.x mixin intercepts `NaturalSpawner` at the point where it selects a mob type for a spawn
-attempt — **before** `EntityType.create()` is called. If the spawn is denied, no entity object is
-constructed and no ID is allocated. The cost of a denied spawn is one `int` counter increment and a
-few map lookups.
-
-For servers under load where the majority of natural spawn attempts are denied (e.g. 60–70%
-denial rate at `MEDIUM` load), this eliminates the dominant per-spawn cost.
-
----
+- instructions that tell you to install multiple APTweaks modules
+- references to the old bundle or mods optimization feature family
+- old config locations such as `config/adaptiveperformancetweaks/`
+- TOML-era assumptions copied from older Forge-only releases
 
 ## Migrating from 11.x to 12.x
 
-1. **Remove all 11.x modules** from your `mods/` folder:
-    - `adaptive-performance-tweaks-core-*.jar`
-    - `adaptive-performance-tweaks-spawn-*.jar`
-    - `adaptive-performance-tweaks-gamerules-*.jar`
-    - `adaptive-performance-tweaks-items-*.jar`
-    - `adaptive-performance-tweaks-player-*.jar`
-    - `adaptive-performance-tweaks-bundle-*.jar`
-2. **Delete old config files** (optional but recommended to avoid stale values):
-   `config/adaptiveperformancetweaks/` (11.x path)
-3. **Add the 12.x JAR** for your loader (`-forge.jar` or `-fabric.jar`)
-4. Start the server — new config files are generated in
-   `config/adaptive_performance_tweaks/`
+1. Remove all old 11.x APTweaks jars from `mods/`.
+2. Install 12.x via
+   the [CurseForge](https://www.curseforge.com/minecraft/mc-mods/adaptive-performance-tweaks)
+   or [Modrinth](https://modrinth.com/mod/adaptive-performance-tweaks) launcher.
+   Manual install: download the 12.x jar for your loader and place it in `mods/`.
+3. Start once so the new config files are generated.
+4. Review the new config files manually instead of expecting a direct 1:1 migration.
 
-Configuration format has changed from TOML (11.x via Forge config) to `.cfg` (simple key=value)
-and JSON spawn presets. There is no automatic migration of 11.x config values.
+New main location:
+
+- `config/adaptive_performance_tweaks/`
+
+Spawn preset locations:
+
+- `config/adaptive_performance_tweaks/spawn_presets/`
+- `data/<namespace>/aptweaks/spawn_presets/`
+
+## Why update the wiki now?
+
+Because the structure users see in the code, config files, commands, and changelog is already a
+12.x structure.
+Keeping old module-era wording in the current docs makes installation, support, and modpack setup
+more confusing than the alpha label itself.

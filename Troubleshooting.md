@@ -1,103 +1,154 @@
-# Troubleshooting
+# Troubleshooting 🔍
 
-On our troubleshooting page, we want to help you with any problems you face, just like detectives
-solving a mystery!
-To do this, it's super important to share as many details about the issue as possible.
+> ⚠️ **Make sure you are troubleshooting the current 12.x setup.**
+> Old 11.x jars, copied legacy configs, or outside guides from **2025 or earlier** are common
+> reasons for confusion.
 
-Imagine you're telling a cool story: the more details you give, the better we can understand and
-help you.
-If you don't provide enough details, it's like missing pieces of a puzzle.
-We might have to keep asking questions which can take a lot of time and might feel a bit like going
-in circles.
-So, remember, sharing all the information helps us solve the problem faster and makes everything
-easier for everyone involved! 🕵️‍♂️🔍
+This page focuses on practical checks first.
+Most APTweaks issues are easier to understand once you confirm the current version, config path,
+and active feature set.
 
-## Create a debug.log
+## First checks ✅
 
-If you're encountering issues with the mod, creating a debug log can greatly assist us in
-identifying and solving the problem. Follow these simple steps to generate a debug log:
+Before going deeper, confirm these basics:
 
-1. Load the world where the problem occurs.
-2. Ensure you have operator privileges to use debug commands.
-3. Depending on the module you're having issues with,
-   run `/aptweaks debug core true`, `/aptweaks debug spawn true`, or `/aptweaks debug items` true.
-4. Explore the world and attempt to reproduce the issue.
-5. Once done, run `/aptweaks debug core false`, `/aptweaks debug spawn true`,
-   or `/aptweaks debug items true` to disable the relevant module's debug mode.
-6. Exit the world and close the game.
-7. Locate and share the debug.log file from your logs folder. This file contains entries related to
-   the issue like:
+1. You installed APTweaks 12.x
+   from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/adaptive-performance-tweaks)
+   or [Modrinth](https://modrinth.com/mod/adaptive-performance-tweaks) and are on the correct
+   version for your loader.
+2. You removed any old 11.x APTweaks jars from `mods/`.
+3. Your current config files are in `config/adaptive_performance_tweaks/`.
+4. You are not relying on an old guide that still assumes separate modules.
+5. You checked `/aptweaks status` to see which features are actually active.
 
-```
-[26Mai2023 20:09:09.567] [Server thread/DEBUG] [APTweaks(Core)/]: [Left] Entity minecraft:bat (Bat['Bat'/717, l='ServerLevel[Test World 1.18.2]', x=-246.35, y=25.68, z=-614.77]) leaved minecraft:overworld.
-[26Mai2023 20:09:10.564] [Server thread/DEBUG] [APTweaks(Core)/]: [Joined] Entity minecraft:bat (Bat['Bat'/816, l='ServerLevel[Test World 1.18.2]', x=-314.50, y=-34.00, z=-645.50]) joined minecraft:overworld.
-[26Mai2023 20:09:10.614] [Server thread/DEBUG] [APTweaks(Core)/]: [Joined] Entity minecraft:bat (Bat['Bat'/818, l='ServerLevel[Test World 1.18.2]', x=-232.50, y=20.00, z=-705.50]) joined minecraft:overworld.
-[26Mai2023 20:09:10.614] [Server thread/DEBUG] [APTweaks(Core)/]: [Joined] Entity minecraft:bat (Bat['Bat'/819, l='ServerLevel[Test World 1.18.2]', x=-231.50, y=20.00, z=-703.50]) joined minecraft:overworld.
-[26Mai2023 20:09:10.614] [Server thread/DEBUG] [APTweaks(Core)/]: [Joined] Entity minecraft:bat (Bat['Bat'/820, l='ServerLevel[Test World 1.18.2]', x=-228.50, y=20.00, z=-713.50]) joined minecraft:overworld.
-[26Mai2023 20:09:10.614] [Server thread/DEBUG] [APTweaks(Core)/]: [Joined] Entity minecraft:bat (Bat['Bat'/821, l='ServerLevel[Test World 1.18.2]', x=-232.50, y=20.00, z=-704.50]) joined minecraft:overworld.
-[26Mai2023 20:09:13.717] [Server thread/DEBUG] [APTweaks(Core)/]: ? Removed 110 entries during the verification
-```
+## Useful commands 🛠️
 
-Within the log, it's designed to be user-friendly, allowing you to quickly identify if any mobs or
-items are blocked or spawned, along with the precise reasons for these occurrences.
-Additionally, it provides clarity on whether specific monsters and items were permitted to spawn or
-not.
+APTweaks 12.x exposes one main command root: `/aptweaks`
 
-It's worth noting that certain mods deviate from the standard spawn events and essentially 'bypass'
-them.
-This can lead to overpopulation issues, as these mods replace the potential spawns of 'blocked' mobs
-without any limitations.
+Helpful commands during troubleshooting:
 
-## No Mobs are spawning after removing Adaptive Performance Tweaks: Spawn Module ?
+- `/aptweaks status`
+- `/aptweaks load`
+- `/aptweaks stats`
+- `/aptweaks stats items`
+- `/aptweaks stats xp_orbs`
+- `/aptweaks stats arrows`
+- `/aptweaks stats reset`
+- `/aptweaks entities overview`
+- `/aptweaks entities overview_per_chunk`
+- `/aptweaks entities overview_per_level`
+- `/aptweaks playerPositions`
+- `/aptweaks kill all_items`
+- `/aptweaks kill all_dropped_items`
+- `/aptweaks feature <id> <true|false>`
+- `/aptweaks reload`
+- `/aptweaks debug`
+- `/aptweaks benchmark`
+- `/aptweaks benchmark report`
 
-If you have removed Adaptive Performance Tweaks: Spawn Module and no mobs are spawning anymore, this
-could have several reasons.
-The most common reason is that other mods modified the chunk data and modified / removed the spawn
-entries from the chunk data for optimization reasons.
+## How to collect useful debug information 🧾
 
-The Adaptive Performance Tweaks: Spawn module is only blocking the spawn events itself and is not
-modifying the chunk data.
-This means if you remove Adaptive Performance Tweaks: Spawn module, the spawn events are not blocked
-anymore, but the chunk data could be still modified by other mods.
+1. Reproduce the issue on the world or server where it actually happens.
+2. Run `/aptweaks debug` to see available debug modules.
+3. Enable the relevant module, for example:
+   `/aptweaks debug spawn true`
+4. Reproduce the problem again.
+5. Disable debug logging afterwards:
+   `/aptweaks debug spawn false`
+6. Share the relevant `latest.log` or `debug.log` section together with:
+    - loader
+    - mod version
+    - Minecraft version
+    - other overlapping optimization mods
+    - the feature or preset you were changing
 
-Note: For this reason it is important to disable all kind of optimization mods before you using any
-kind of pre-chunk-generator.
-After the pre-chunk-generator has finished, you can re-enable the optimization mods again.
+## Common issue: performance did not improve
 
-We try to mitigate this issue by allow the spawn events every x chunks to ensure that each chunk has
-at least one unblocked spawn event.
-But we can't cover all use cases and control all mods behaviour, so it could happen that the
-relevant spawn chunk data are modified.
+Possible reasons:
 
-In the case that you have removed Adaptive Performance Tweaks and no mobs are spawning anymore, you
-could try the following steps:
+- the real bottleneck is not entity pressure
+- another optimization mod already handles the same area
+- spawn pressure is not the main problem on this server
+- view distance, worldgen, or one specific mod is the bigger issue
 
-- Make sure that `/gamerule doMobSpawning` for natural spawning is enabled.
-- Temporary increase the view distance
-- Switch between peaceful, hardcore and normal mode which will trigger a recalculation of the spawn
-  events.
-- Edit the world and use the 'Optimize World' option to regenerate / cleanup the chunks.
+What to do:
 
-### Regenerate Chunks
+1. Check `/aptweaks stats` and `/aptweaks load`.
+2. Compare behavior with and without overlapping optimization mods if possible.
+3. Run the built-in benchmark.
+4. Focus on the feature group that matches the actual bottleneck instead of changing everything at
+   once.
 
-If the above steps are not working, you could try to regenerate the affected chunks.
+## Common issue: mob behavior feels too strict
 
-- First create a new backup of your world and only work on the backup.
-- In the case you use a pre-chunk-generator check their documentation if they are offering an option
-  to refresh / regenerate the chunks.
-- Use a world editor like [MCA Selector](https://github.com/Querz/mcaselector) to regenerate
-  untouched chunks.
+Possible reasons:
 
-Most world editors have an option to automatically select all chunks which are not modified by the
-player or only used for 1-2 minutes.
-Please keep in mind to only select the chunks which are not modified by the player, otherwise you
-will lose all changes in the selected chunks.
+- spawn limits are tuned too tightly for your player count
+- load pass rates are becoming stricter because the server is already stressed
+- preset JSON files are more restrictive than the fallback config
+- view-area behavior is intentionally filtering less relevant spawn pressure
 
-## How to report a bug
+What to do:
 
-If you believe you've discovered a bug, first, see if someone else has already reported it on
-our [GitHub issue tracker](https://github.com/MarkusBordihn/BOs-Adaptive-Performance-Tweaks/issues).
-If not, please create a new issue, but remember, the more details you provide, the better!
-Describe the problem and what you were doing when it happened.
-The more information you share, the quicker we can fix it. Thank you for helping us make our system
-even better!
+1. Review `spawn.cfg`.
+2. Check server-local and datapack spawn presets.
+3. Increase fallback limits gradually instead of making huge jumps.
+4. Re-test with `/aptweaks stats` after the change.
+
+## Common issue: no old config values seem to apply
+
+That is usually a migration misunderstanding.
+12.x uses the current config folder:
+
+- `config/adaptive_performance_tweaks/`
+
+If you are editing older files or copied notes from an 11.x setup, APTweaks 12.x may not use them.
+
+## Common issue: other optimization mods are installed too
+
+Overlaps are common in these areas:
+
+- spawn limiting
+- AI throttling
+- item merging
+- XP orb merging
+- dynamic distance control
+
+If two mods try to solve the same problem, results can become harder to read.
+For clean testing, temporarily disable overlapping features and benchmark again.
+
+## Common issue: chunk exploration still causes lag
+
+APTweaks can help, but the right feature depends on the cause.
+
+- If the issue is mob pressure during exploration, focus on `spawn.cfg`
+- If the issue is ticking too many active chunks, focus on `sim_distance.cfg`
+- If the issue is expensive chunk generation itself, consider `chunk_gen_throttle.cfg`
+- If visible area cost is the bigger problem, consider `view_distance.cfg`
+
+## Common issue: I changed a file but nothing changed in-game
+
+Possible reasons:
+
+- the wrong file was edited
+- the server was not restarted or reloaded
+- a datapack preset overrides a server-local preset or vice versa
+- the active feature is disabled
+
+Try:
+
+1. Confirm the file path carefully.
+2. Use `/aptweaks reload`.
+3. Check `/aptweaks status`.
+4. Re-test with stats or debug output.
+
+## Reporting a bug
+
+When opening an issue, include:
+
+- APTweaks version
+- loader and Minecraft version
+- full mod list or modpack name
+- relevant config files or preset snippets
+- command output from `/aptweaks status`, `/aptweaks load`, and `/aptweaks stats`
+- log excerpts with debug enabled for the affected module if possible
