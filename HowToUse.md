@@ -169,10 +169,10 @@ Good day-to-day commands:
 - `/aptweaks feature <id> <true|false>`
 - `/aptweaks debug`
 - `/aptweaks benchmark`
-- `/aptweaks benchmark report`
+- `/aptweaks benchmark start scenario <general|items|xp|entities|recovery>`
 
 ## 7. If you want proof, benchmark it 📊
 
-APTweaks includes a built-in benchmark so you can compare a baseline phase against an active phase
-on your own setup.
+APTweaks includes a built-in benchmark suite so you can compare a clean baseline block against an
+active block on your own setup, either across all scenarios or one targeted scenario.
 Use [Benchmark](Benchmark) if you want to measure results instead of guessing.

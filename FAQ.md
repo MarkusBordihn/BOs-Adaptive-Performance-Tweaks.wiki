@@ -108,11 +108,11 @@ Useful commands:
 - `/aptweaks stats reset`
 - `/aptweaks debug`
 - `/aptweaks benchmark`
-- `/aptweaks benchmark report`
+- `/aptweaks benchmark start scenario <general|items|xp|entities|recovery>`
 
 ## Can I test whether APTweaks helps my server?
 
 Yes.
-APTweaks includes a built-in benchmark that compares a baseline phase against an active phase on
-the same setup.
+APTweaks includes a built-in benchmark suite that compares a clean baseline block against an active
+block across multiple scenarios on the same setup.
 See [Benchmark](Benchmark) for the full workflow.
