@@ -8,13 +8,16 @@
 > Back up your world and config files before updating between releases.
 
 Adaptive Performance Tweaks (APTweaks) is a single optimization mod for Minecraft 1.20.1 that
-helps servers stay smooth under load.
-It is designed to react automatically when the server gets busy, instead of forcing one permanent
+helps Minecraft's server side stay smooth under load.
+That includes dedicated servers, the integrated single-player server, and LAN-open worlds.
+It is designed to react automatically when the game gets busy, instead of forcing one permanent
 configuration for every situation.
 
 ## Who is this for? 👥
 
 - **Players** who want fewer lag spikes without learning every technical detail
+- **Single-player and LAN hosts** who want the same server-side optimizations without running a
+  separate dedicated server
 - **Server owners** who want sensible defaults plus room to tune behavior later
 - **Modpack developers** who need one modern optimization layer that works across many entity-heavy
   packs

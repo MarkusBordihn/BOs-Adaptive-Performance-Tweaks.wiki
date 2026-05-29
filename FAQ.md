@@ -2,11 +2,11 @@
 
 ## Is APTweaks a server-side or client-side mod?
 
-APTweaks is mainly a **server-focused** optimization mod.
-Most users care about it on the server side because that is where the performance decisions happen.
+APTweaks is mainly a **server-side** optimization mod.
+That means the logic runs where Minecraft manages entities, spawning, gamerules, and ticking.
 
-12.x is published for multiple loaders, but the important gameplay behavior is still centered around
-server performance and server-managed entities.
+This is not limited to dedicated servers.
+It also applies to the integrated server used by single-player worlds and by worlds opened to LAN.
 
 ## Do I still need separate APTweaks modules?
 

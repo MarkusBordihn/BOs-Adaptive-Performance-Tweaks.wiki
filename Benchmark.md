@@ -1,7 +1,7 @@
 # Benchmark
 
-APTweaks includes a built-in benchmark so you can measure its effect on **your** server instead of
-guessing from someone else's screenshots.
+APTweaks includes a built-in benchmark so you can measure its effect on **your** world or server
+instead of guessing from someone else's screenshots.
 
 That matters because performance gains depend heavily on the modpack, world, player activity, and
 which other optimization mods are already installed.
@@ -112,13 +112,19 @@ For `start scenario <id> <seconds>`, the time applies directly to that one scena
 6. Let the benchmark finish without interfering.
 7. Run `/aptweaks benchmark` afterwards if you want the last saved result path again.
 
+Practical note:
+APTweaks uses the nearby surface as the benchmark origin, not your current flight height.
+That prevents entity scenarios from spawning far in the air if you confirm the benchmark while
+flying. For the most representative results, still start the benchmark near the area or terrain you
+actually want to measure.
+
 If you want to inspect one area in isolation, use the scenario mode instead of the full suite.
 
 ## When to use full suite vs single scenario
 
 Use the full suite when you want an overall answer:
 
-- whether APTweaks helps your server
+- whether APTweaks helps your world or server
 - which pressure type improves most
 - whether cleanup and recovery look healthy
 
@@ -157,7 +163,7 @@ The rest gives context:
 
 - Use the same world and roughly the same activity pattern
 - Avoid changing configs halfway through the test
-- Prefer a quiet test world over a busy live server
+- Prefer a quiet test world over a busy live server or LAN session
 - Disable automatic backup mods, leak scanners, profilers, and other scheduled maintenance tasks
   before the run if possible
 - Repeat suspicious runs
@@ -172,23 +178,6 @@ Be careful with conclusions if:
 - the world saves or loads unusual chunks during only one block
 - players interfere with the run
 - the benchmark scenario does not resemble your real bottleneck
-
-## Example results
-
-These are still useful as rough references, but the new suite exists so you can collect your own
-scenario-by-scenario evidence on the exact server that matters.
-
-### All the Mods 9 - ATM9 (Forge)
-
-![Benchmark result for All the Mods 9 ATM9 on Forge](images/benchmark/benchmark_all_the_mods_9_atm9_forge.png)
-
-### Better MC [FORGE] - BMC4
-
-![Benchmark result for Better MC Forge BMC4](images/benchmark/benchmark_better_mc_forge_bmc4.png)
-
-### Prominence II Hasturian Era (Fabric)
-
-![Benchmark result for Prominence II Hasturian Era on Fabric](images/benchmark/benchmark_prominence_ii_hasturian_era_fabric.png)
 
 One server can gain a lot from APTweaks while another gains only a little.
 The benchmark is there so you can replace assumptions with evidence.

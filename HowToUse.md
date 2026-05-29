@@ -6,6 +6,8 @@
 
 This page is the practical starting point for most people.
 If you only want to install APTweaks cleanly and tune it without getting too technical, start here.
+APTweaks works on dedicated servers, single-player worlds, and LAN-open worlds because all of
+those run the same server-side game systems that the mod tunes.
 
 ## 1. Install it cleanly
 
