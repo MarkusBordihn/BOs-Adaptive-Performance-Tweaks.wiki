@@ -46,6 +46,13 @@ Helpful commands during troubleshooting:
 - `/aptweaks benchmark`
 - `/aptweaks benchmark start scenario <general|items|xp|entities|recovery>`
 
+If something feels wrong, do these 4 commands first:
+
+- `/aptweaks status`
+- `/aptweaks load`
+- `/aptweaks stats`
+- `/aptweaks debug <module> true`
+
 ## How to collect useful debug information 🧾
 
 1. Reproduce the issue on the world or server where it actually happens.
@@ -66,7 +73,7 @@ Helpful commands during troubleshooting:
 
 Possible reasons:
 
-- the real bottleneck is not entity pressure
+- the real bottleneck is not block, entity or item pressure
 - another optimization mod already handles the same area
 - spawn pressure is not the main problem on this server
 - view distance, worldgen, or one specific mod is the bigger issue
@@ -92,6 +99,7 @@ What to do:
 
 1. Review `spawn.cfg`.
 2. Check server-local and datapack spawn presets.
+   Use [Spawn Presets](SpawnPresets) if you need the JSON field guide.
 3. Increase fallback limits gradually instead of making huge jumps.
 4. Re-test with `/aptweaks stats` after the change.
 
@@ -138,9 +146,11 @@ Possible reasons:
 Try:
 
 1. Confirm the file path carefully.
-2. Use `/aptweaks reload`.
-3. Check `/aptweaks status`.
-4. Re-test with stats or debug output.
+2. Use `/aptweaks reload` for `.cfg` changes.
+3. Use vanilla `/reload` or restart the server after spawn preset JSON changes.
+4. Restart the server if you changed whether a feature is enabled or disabled.
+5. Check `/aptweaks status`.
+6. Re-test with stats or debug output.
 
 ## Reporting a bug
 

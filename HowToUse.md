@@ -51,8 +51,11 @@ APTweaks 12.x mainly uses:
 
 Spawn presets are loaded from two places:
 
-- `config/adaptive_performance_tweaks/spawn_presets/` for server-local overrides
+- `config/adaptive_performance_tweaks/spawn_presets/` for server-local presets
 - `data/<namespace>/aptweaks/spawn_presets/` for datapack-driven presets
+
+If you want the full JSON field guide, examples, and precedence rules, use
+[Spawn Presets](SpawnPresets).
 
 ## 3. First-run recommendation ✅
 
@@ -66,6 +69,10 @@ Recommended order:
 4. Tune the spawn system first if mobs are the main source of pressure.
 5. Tune item, XP, or arrow cleanup if entity clutter is the bigger problem.
 6. Only enable advanced throttles if you still need stronger protection.
+
+Spawn sizing note:
+The fallback spawn defaults are tuned for about 4 players.
+If your server is larger than that, expect to raise per-player and per-world limits.
 
 ## 4. What is safe to leave on by default? 🛡️
 
@@ -150,6 +157,7 @@ They can:
 You do not need to understand every field on day one.
 For most servers, the important part is knowing that presets are where the detailed mob behavior
 lives.
+If you want to edit them safely, use [Spawn Presets](SpawnPresets).
 
 ## 6. Useful commands 🔧
 
@@ -172,6 +180,19 @@ Good day-to-day commands:
 - `/aptweaks debug`
 - `/aptweaks benchmark`
 - `/aptweaks benchmark start scenario <general|items|xp|entities|recovery>`
+
+If something feels wrong, do these 4 commands first:
+
+- `/aptweaks status`
+- `/aptweaks load`
+- `/aptweaks stats`
+- `/aptweaks debug <module> true`
+
+Reload note:
+
+- `/aptweaks reload` reloads the `.cfg` files
+- spawn preset JSON changes are safer with vanilla `/reload` or a restart
+- feature enable/disable changes still need a restart to take full effect
 
 ## 7. If you want proof, benchmark it 📊
 

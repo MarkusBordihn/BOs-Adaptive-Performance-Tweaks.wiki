@@ -69,6 +69,9 @@ APTweaks loads them from:
 - `config/adaptive_performance_tweaks/spawn_presets/`
 - `data/<namespace>/aptweaks/spawn_presets/`
 
+Use [Spawn Presets](SpawnPresets) if you want the full field-by-field guide, precedence rules, and
+copy-paste examples.
+
 ## Do I need to understand every spawn preset field?
 
 No.
@@ -109,6 +112,13 @@ Useful commands:
 - `/aptweaks debug`
 - `/aptweaks benchmark`
 - `/aptweaks benchmark start scenario <general|items|xp|entities|recovery>`
+
+If something feels wrong, start with:
+
+- `/aptweaks status`
+- `/aptweaks load`
+- `/aptweaks stats`
+- `/aptweaks debug <module> true`
 
 ## Can I test whether APTweaks helps my server?
 

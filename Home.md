@@ -6,6 +6,8 @@
 >
 > 🧪 **12.x is still in alpha.**
 > Back up your world and config files before updating between releases.
+> There is no in-game config GUI yet, and larger servers will usually need spawn tuning beyond the
+> defaults.
 
 Adaptive Performance Tweaks (APTweaks) is a single optimization mod for Minecraft 1.20.1 that
 helps Minecraft's server side stay smooth under load.
@@ -32,6 +34,7 @@ documentation set.
 
 - [How To Use](HowToUse) for installation, upgrade notes, config locations, and a simple tuning flow
 - [Modules](Modules) for a plain-language guide to each feature and what it actually does
+- [Spawn Presets](SpawnPresets) for JSON preset structure, precedence, and practical examples
 - [FAQ](FAQ) for compatibility, expectations, and common questions
 - [Troubleshooting](Troubleshooting) if something behaves differently than expected
 - [Benchmark](Benchmark) if you want real before/after numbers on your own server
