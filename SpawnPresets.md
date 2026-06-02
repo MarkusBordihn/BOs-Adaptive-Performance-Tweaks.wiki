@@ -38,10 +38,13 @@ higher priority.
 The repository ships ready-made templates under:
 
 - `data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_mod.json`
-- `data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_specific_entities.json`
+-
+`data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_specific_entities.json`
 - `data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_deny.json`
-- `data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_tracking_protect.json`
-- `data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_tracking_entities.json`
+-
+`data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_tracking_protect.json`
+-
+`data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_tracking_entities.json`
 
 Workflow:
 

@@ -62,10 +62,11 @@ Yes, for most servers.
 `config/adaptive_performance_tweaks/gamerules.cfg`
 
 **Extra note**
-`randomTickSpeed` can be forced down immediately during player login and same-dimension teleports
-to reduce short chunk-load spikes. It only ramps back up when server load is below `NORMAL`, and
-it never rises above the lower of the server's starting gamerule value and the APTweaks config
-limit.
+`randomTickSpeed` can be forced down immediately during player login, teleports, and fast movement
+when the corresponding warmup toggles are enabled. These player-activity warmups are independent
+from `minOptimizationLoadLevel`. Load-based changes still follow the normal load logic. Recovery
+from player-activity warmups only happens below `NORMAL` load, and the value never rises above the
+lower of the server's starting gamerule value and the APTweaks config limit.
 
 ### Adaptive Simulation Distance
 
@@ -86,12 +87,16 @@ Yes. It is adaptive and usually less disruptive than a permanently low setting.
 `config/adaptive_performance_tweaks/sim_distance.cfg`
 
 **Extra note**
-Movement-aware throttling is tied to heavier exploration and higher load. It is meant to soften
-temporary spikes, not to act like a hard border or movement blocker.
+Player login and teleports can trigger an immediate temporary warmup reduction to the configured
+minimum simulation distance when `loginWarmupEnabled=true`. Movement-based warmup is controlled by
+`movementThrottleEnabled` and `movementThrottleMinimumLoadLevel`. The default
+`movementThrottleMinimumLoadLevel=very_low` means movement warmup can activate at any load. These
+player-activity warmups are independent from `minOptimizationLoadLevel`.
 
-Player login and same-dimension teleports also trigger an immediate temporary warmup reduction to
-the configured minimum simulation distance. Recovery only happens below `NORMAL` load, and the
-feature will never raise simulation distance above the server's starting simulation-distance value.
+Load-based simulation-distance changes step down one chunk at a time toward the configured target.
+Player-activity warmups still jump directly to their stronger temporary reduction. Recovery only
+happens below `NORMAL` load, and the feature will never raise simulation distance above the
+server's starting simulation-distance value.
 
 ### Adaptive View Distance
 
@@ -271,6 +276,36 @@ Yes, but it only matters if you actually add player names.
 
 **Main config**
 `config/adaptive_performance_tweaks/player_easy_child_mode.cfg`
+
+## Load-Level Threshold (`minOptimizationLoadLevel`) ⚖️
+
+Each feature that performs active optimization can be configured with a minimum load level below
+which it backs off and stops intervening. Tracking (counting entities, registering arrows, etc.)
+continues at all times so that the feature can react immediately when the threshold is crossed.
+Player-activity warmups in Game Rules and Adaptive Simulation Distance are separate from this
+threshold and can still react while the normal load-based optimization is inactive.
+
+Configuration key: `minOptimizationLoadLevel` in the respective feature config file.
+
+Valid values: `auto`, `very_low`, `low`, `normal`, `medium`, `high`, `very_high`
+
+Semantics: the feature's optimization is active when `currentServerLoad >= configuredLevel`.
+Setting `very_low` effectively means "always on". Setting `very_high` means "only on extreme load".
+
+`auto` (default): each feature resolves to a recommended default. The table below lists the
+current AUTO defaults for features that actually expose `minOptimizationLoadLevel`.
+
+| Feature                      | AUTO default |
+|------------------------------|--------------|
+| Items                        | `normal`     |
+| Experience Orbs              | `normal`     |
+| Arrows                       | `normal`     |
+| Spawn                        | `normal`     |
+| Game Rules                   | `very_low`   |
+| Adaptive Simulation Distance | `very_low`   |
+
+The benchmark automatically forces `very_low` (always active) for its active block so that
+measurements capture the full effect of all optimizations, regardless of current server load.
 
 ## Quick guidance by audience 👥
 
