@@ -39,9 +39,12 @@ The repository ships ready-made templates under:
 
 - `data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_mod.json`
 -
+
 `data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_specific_entities.json`
+
 - `data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_deny.json`
 -
+
 `data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_tracking_protect.json`
 -
 `data/adaptive_performance_tweaks/aptweaks/spawn_presets/templates/_template_tracking_entities.json`
@@ -119,6 +122,17 @@ Default-style example:
 
 Presets can also carry tracking rules for mods or entities that should be excluded from or protected
 from APTweaks entity tracking.
+
+To see which mods and entities were auto-detected, manually excluded, or still unknown, check the
+Entity Tracking Report that APTweaks writes on every server start or `/reload`:
+
+```text
+adaptive_performance_tweaks/reports/entity_tracking_report.json
+```
+
+Use it to verify that your tracking presets loaded (`manual_namespaces`, `manual_entity_ids`) and
+to find mods that still need a preset (`unknown_namespaces`).
+See [Troubleshooting](Troubleshooting#entity-tracking-report-) for a full field guide.
 
 For simple tracking-only presets, the shipped files under `mods/excluded/...` use a flat top-level
 structure with `mode`, `category`, `reason`, and optional `entity_ids`.

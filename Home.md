@@ -35,6 +35,7 @@ documentation set.
 - [How To Use](HowToUse) for installation, upgrade notes, config locations, and a simple tuning flow
 - [Modules](Modules) for a plain-language guide to each feature and what it actually does
 - [Spawn Presets](SpawnPresets) for JSON preset structure, precedence, and practical examples
+- [Entity Tracking Report](EntityTrackingReport) to understand which mods and entities APTweaks is tracking and why
 - [FAQ](FAQ) for compatibility, expectations, and common questions
 - [Troubleshooting](Troubleshooting) if something behaves differently than expected
 - [Benchmark](Benchmark) if you want real before/after numbers on your own server

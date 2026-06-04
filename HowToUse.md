@@ -15,8 +15,8 @@ For a new 12.x setup:
 
 1. Install APTweaks through
    the [CurseForge](https://www.curseforge.com/minecraft/mc-mods/adaptive-performance-tweaks)
-   or [Modrinth](https://modrinth.com/mod/adaptive-performance-tweaks) launcher — this is the
-   recommended way and keeps the mod up to date automatically.
+   or [Modrinth](https://modrinth.com/mod/adaptive-performance-tweaks) launcher (recommended,
+   keeps the mod up to date automatically).
    Manual install: download the 12.x jar for your loader from one of those pages and place it in
    `mods/`.
 2. Start the game or server once.

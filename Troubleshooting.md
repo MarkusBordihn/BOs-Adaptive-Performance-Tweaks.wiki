@@ -53,6 +53,31 @@ If something feels wrong, do these 4 commands first:
 - `/aptweaks stats`
 - `/aptweaks debug <module> true`
 
+## Entity Tracking Report 📄
+
+APTweaks writes a diagnostic file after each server start or `/reload`:
+
+```text
+adaptive_performance_tweaks/reports/entity_tracking_report.json
+```
+
+This file is the fastest way to check whether an entity from a mod is being handled correctly.
+The report shows which mods are tracked, auto-excluded, manually excluded, or still unknown.
+In large modpacks it can be quite detailed.
+
+For a full field guide, common scenarios, and examples see
+**[Entity Tracking Report](EntityTrackingReport)**.
+
+Quick reference:
+
+- `unknown_namespaces`: mods with no preset yet, using global fallback limits
+- `auto_excluded_namespaces` / `auto_excluded_entity_ids`: detected as non-mob automatically;
+  use `protect_namespace` / `protect_entity` if incorrect
+- `manual_namespaces` / `manual_entity_ids`: verify your presets loaded here after `/reload`
+
+The report is written in the background and may appear a few seconds after startup.
+Controlled by `writeEntityTrackingReport` in `core.cfg`.
+
 ## How to collect useful debug information 🧾
 
 1. Reproduce the issue on the world or server where it actually happens.
