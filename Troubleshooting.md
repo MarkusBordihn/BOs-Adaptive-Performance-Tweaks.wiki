@@ -44,7 +44,7 @@ Helpful commands during troubleshooting:
 - `/aptweaks reload`
 - `/aptweaks debug`
 - `/aptweaks benchmark`
-- `/aptweaks benchmark start scenario <general|items|xp|entities|recovery>`
+- `/aptweaks benchmark start scenario <general|exploration|items|xp|entities|recovery>`
 
 If something feels wrong, do these 4 commands first:
 

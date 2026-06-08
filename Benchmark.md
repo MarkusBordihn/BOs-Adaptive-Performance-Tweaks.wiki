@@ -12,16 +12,18 @@ The benchmark no longer measures just one long baseline phase and one long activ
 It now runs a **scenario suite** in two clean blocks:
 
 1. `Baseline General`
-2. `Baseline Items`
-3. `Baseline XP`
-4. `Baseline Entities`
-5. `Baseline Recovery`
-6. warm-up / feature restore
-7. `Active General`
-8. `Active Items`
-9. `Active XP`
-10. `Active Entities`
-11. `Active Recovery`
+2. `Baseline Exploration`
+3. `Baseline Items`
+4. `Baseline XP`
+5. `Baseline Entities`
+6. `Baseline Recovery`
+7. warm-up / feature restore
+8. `Active General`
+9. `Active Exploration`
+10. `Active Items`
+11. `Active XP`
+12. `Active Entities`
+13. `Active Recovery`
 
 Baseline keeps APTweaks features disabled for the whole block.
 Active restores the configured feature state for the whole block.
@@ -31,13 +33,14 @@ tracking state, or movement throttling would otherwise distort the next comparis
 
 ## Scenario overview
 
-| Scenario | What it focuses on                                          |
-|----------|-------------------------------------------------------------|
-| General  | Broad server load, optional auto-move, chunk activity       |
-| Items    | Dropped item clustering and cleanup pressure                |
-| XP       | XP orb clustering pressure                                  |
-| Entities | Generic living entity pressure with a safe default test mob |
-| Recovery | How quickly the server settles after cleanup                |
+| Scenario    | What it focuses on                                          |
+|-------------|-------------------------------------------------------------|
+| General     | Broad server load with short local chunk hops               |
+| Exploration | Controlled chunk travel and exploration pressure            |
+| Items       | Dropped item clustering and cleanup pressure                |
+| XP          | XP orb clustering pressure                                  |
+| Entities    | Generic living entity pressure with a safe default test mob |
+| Recovery    | How quickly the server settles after cleanup                |
 
 Setup, cleanup, and settle time are **not** counted as measurement time.
 Only the actual scenario measurement windows feed the report.
@@ -52,6 +55,8 @@ Only the actual scenario measurement windows feed the report.
 /aptweaks benchmark start scenario general
 /aptweaks benchmark start scenario general <seconds>
 /aptweaks benchmark start scenario general <seconds> move
+/aptweaks benchmark start scenario exploration
+/aptweaks benchmark start scenario exploration <seconds>
 /aptweaks benchmark start scenario items
 /aptweaks benchmark start scenario xp
 /aptweaks benchmark start scenario entities
@@ -69,9 +74,11 @@ Only the actual scenario measurement windows feed the report.
 - `/aptweaks benchmark start <seconds>`
   Starts the full suite with a custom **per-block** duration.
 - `/aptweaks benchmark start <seconds> move`
-  Starts the full suite with auto-move enabled for the `General` scenario only.
+  Starts the full suite with the optional legacy wider-travel path enabled for the `General`
+  scenario. `Exploration` always uses its own dedicated route.
 - `/aptweaks benchmark start scenario <id>`
-  Starts a single scenario benchmark for `general`, `items`, `xp`, `entities`, or `recovery`.
+  Starts a single scenario benchmark for `general`, `exploration`, `items`, `xp`, `entities`, or
+  `recovery`.
 - `/aptweaks benchmark confirm`
   Confirms the warning and begins the benchmark.
 - `/aptweaks benchmark cancel`
@@ -83,7 +90,8 @@ For the full suite, the `seconds` value applies to **one whole block**, not to e
 
 The block time is split by fixed weights:
 
-- `General = 4`
+- `General = 3`
+- `Exploration = 2`
 - `Items = 1`
 - `XP = 1`
 - `Entities = 1`
@@ -91,11 +99,12 @@ The block time is split by fixed weights:
 
 That means the default `240s` block becomes:
 
-- `General = 120s`
-- `Items = 30s`
-- `XP = 30s`
-- `Entities = 30s`
-- `Recovery = 30s`
+- `General = 79s`
+- `Exploration = 53s`
+- `Items = 27s`
+- `XP = 27s`
+- `Entities = 27s`
+- `Recovery = 27s`
 
 If you choose a custom suite duration, APTweaks scales the same ratio automatically.
 It also rejects suite times that would make the scenarios too short to be useful.
@@ -130,7 +139,8 @@ Use the full suite when you want an overall answer:
 
 Use a single scenario when you already know the suspected bottleneck:
 
-- `general` for broad load or exploration-heavy testing
+- `general` for broad load with normal nearby player movement
+- `exploration` for travel, frontier chunks, or movement-triggered sim-distance behavior
 - `items` for farms, mob grinders, or item clutter
 - `xp` for XP-heavy farms
 - `entities` for mob density checks
