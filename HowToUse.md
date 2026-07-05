@@ -179,7 +179,7 @@ Good day-to-day commands:
 - `/aptweaks feature <id> <true|false>`
 - `/aptweaks debug`
 - `/aptweaks benchmark`
-- `/aptweaks benchmark start scenario <general|items|xp|entities|recovery>`
+- `/aptweaks benchmark start scenario <general|exploration|items|xp|entities|recovery>`
 
 If something feels wrong, do these 4 commands first:
 

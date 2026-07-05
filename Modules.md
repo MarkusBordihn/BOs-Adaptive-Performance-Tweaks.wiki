@@ -89,9 +89,8 @@ Yes. It is adaptive and usually less disruptive than a permanently low setting.
 **Extra note**
 Player login and teleports can trigger an immediate temporary warmup reduction to the configured
 minimum simulation distance when `loginWarmupEnabled=true`. Movement-based warmup is controlled by
-`movementThrottleEnabled` and `movementThrottleMinimumLoadLevel`. The default
-`movementThrottleMinimumLoadLevel=very_low` means movement warmup can activate at any load. These
-player-activity warmups are independent from `minOptimizationLoadLevel`.
+`movementThrottleEnabled`. When enabled, these player-activity warmups can activate independently
+from `minOptimizationLoadLevel`.
 
 Load-based simulation-distance changes step down one chunk at a time toward the configured target.
 Player-activity warmups still jump directly to their stronger temporary reduction. Recovery only

@@ -111,7 +111,7 @@ Useful commands:
 - `/aptweaks stats reset`
 - `/aptweaks debug`
 - `/aptweaks benchmark`
-- `/aptweaks benchmark start scenario <general|items|xp|entities|recovery>`
+- `/aptweaks benchmark start scenario <general|exploration|items|xp|entities|recovery>`
 
 If something feels wrong, start with:
 
