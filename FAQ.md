@@ -2,17 +2,16 @@
 
 ## Is APTweaks a server-side or client-side mod?
 
-APTweaks is mainly a **server-side** optimization mod.
-That means the logic runs where Minecraft manages entities, spawning, gamerules, and ticking.
+APTweaks is mainly a **server-side** optimization mod. That means the logic runs where Minecraft
+manages entities, spawning, gamerules, and ticking.
 
-This is not limited to dedicated servers.
-It also applies to the integrated server used by single-player worlds and by worlds opened to LAN.
+This is not limited to dedicated servers. It also applies to the integrated server used by
+single-player worlds and by worlds opened to LAN.
 
 ## Do I still need separate APTweaks modules?
 
-No.
-That was the older 11.x-and-earlier model.
-APTweaks 12.x is one unified mod, not a set of individual gameplay downloads.
+No. That was the older 11.x-and-earlier model. APTweaks 12.x is one unified mod, not a set of
+individual gameplay downloads.
 
 ## What kind of lag does APTweaks help with?
 
@@ -35,8 +34,7 @@ It is not the main fix for:
 
 ## Should I enable every feature immediately?
 
-Usually no.
-Defaults are the best first test because they already cover the most common cases.
+Usually no. Defaults are the best first test because they already cover the most common cases.
 
 A good rule of thumb is:
 
@@ -47,16 +45,16 @@ A good rule of thumb is:
 
 ## What changed in 12.x compared to 11.x?
 
-The biggest visible change is the unified layout.
-You now get one codebase, one main mod, one shared config folder, and one command surface.
+The biggest visible change is the unified layout. You now get one codebase, one main mod, one shared
+config folder, and one command surface.
 
 The spawn system is also more flexible, especially around presets, load-aware handling, and
 compatibility-driven tracking or exclusion rules.
 
 ## How do spawn presets work?
 
-Spawn presets are JSON files that describe how groups of entities should be handled.
-They can define:
+Spawn presets are JSON files that describe how groups of entities should be handled. They can
+define:
 
 - allowed or denied entity lists
 - fallback limits per player, world, server, or chunk
@@ -74,15 +72,13 @@ copy-paste examples.
 
 ## Do I need to understand every spawn preset field?
 
-No.
-Most users only need to know where the files live and that they control detailed mob behavior.
+No. Most users only need to know where the files live and that they control detailed mob behavior.
 Modpack developers and advanced server owners are the main audience for deep preset editing.
 
 ## Will APTweaks conflict with other optimization mods?
 
-Sometimes it can overlap with them.
-That does not always mean a hard crash, but it can mean duplicated behavior, weaker results, or
-more confusing tuning.
+Sometimes it can overlap with them. That does not always mean a hard crash, but it can mean
+duplicated behavior, weaker results, or more confusing tuning.
 
 Common overlap areas:
 
@@ -122,7 +118,6 @@ If something feels wrong, start with:
 
 ## Can I test whether APTweaks helps my server?
 
-Yes.
-APTweaks includes a built-in benchmark suite that compares a clean baseline block against an active
-block across multiple scenarios on the same setup.
-See [Benchmark](Benchmark) for the full workflow.
+Yes. APTweaks includes a built-in benchmark suite that compares a clean baseline block against an
+active block across multiple scenarios on the same setup. See [Benchmark](Benchmark) for the full
+workflow.

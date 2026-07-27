@@ -4,10 +4,10 @@
 > If you are following a guide or wiki revision from **2025 or earlier**, double-check it against
 > [Versions](Versions) because older instructions may still assume separate modules.
 
-This page is the practical starting point for most people.
-If you only want to install APTweaks cleanly and tune it without getting too technical, start here.
-APTweaks works on dedicated servers, single-player worlds, and LAN-open worlds because all of
-those run the same server-side game systems that the mod tunes.
+This page is the practical starting point for most people. If you only want to install APTweaks
+cleanly and tune it without getting too technical, start here. APTweaks works on dedicated servers,
+single-player worlds, and LAN-open worlds because all of those run the same server-side game systems
+that the mod tunes.
 
 ## 1. Install it cleanly
 
@@ -15,18 +15,17 @@ For a new 12.x setup:
 
 1. Install APTweaks through
    the [CurseForge](https://www.curseforge.com/minecraft/mc-mods/adaptive-performance-tweaks)
-   or [Modrinth](https://modrinth.com/mod/adaptive-performance-tweaks) launcher (recommended,
-   keeps the mod up to date automatically).
-   Manual install: download the 12.x jar for your loader from one of those pages and place it in
-   `mods/`.
+   or [Modrinth](https://modrinth.com/mod/adaptive-performance-tweaks) launcher (recommended, keeps
+   the mod up to date automatically). Manual install: download the 12.x jar for your loader from one
+   of those pages and place it in `mods/`.
 2. Start the game or server once.
 3. Let APTweaks generate its config files automatically.
 
 For an upgrade from 11.x:
 
 1. Remove all old APTweaks module jars from `mods/`.
-2. Update APTweaks 12.x via your launcher.
-   Manual install: download the 12.x jar for your loader and place it in `mods/`.
+2. Update APTweaks 12.x via your launcher. Manual install: download the 12.x jar for your loader and
+   place it in `mods/`.
 3. Start once so the new config folder is created.
 4. Re-check your settings instead of assuming old values still map cleanly.
 
@@ -71,8 +70,8 @@ Recommended order:
 6. Only enable advanced throttles if you still need stronger protection.
 
 Spawn sizing note:
-The fallback spawn defaults are tuned for about 4 players.
-If your server is larger than that, expect to raise per-player and per-world limits.
+The fallback spawn defaults are tuned for about 4 players. If your server is larger than that,
+expect to raise per-player and per-world limits.
 
 ## 4. What is safe to leave on by default? 🛡️
 
@@ -109,8 +108,8 @@ In plain language, it does four big things:
 3. It prefers spawns that matter more to nearby players.
 4. It lets modpacks or servers define custom spawn presets in JSON.
 
-The main knobs live in `spawn.cfg`.
-Per-entity and per-mod behavior is usually handled through spawn preset JSON files.
+The main knobs live in `spawn.cfg`. Per-entity and per-mod behavior is usually handled through spawn
+preset JSON files.
 
 ### What the main spawn settings mean
 
@@ -126,14 +125,13 @@ Per-entity and per-mod behavior is usually handled through spawn preset JSON fil
 
 ### Load-based pass rates
 
-Natural spawns use pass rates that get stricter as load rises.
-That means the server can allow most attempts when things are healthy and deny more attempts when
-lag starts building.
+Natural spawns use pass rates that get stricter as load rises. That means the server can allow most
+attempts when things are healthy and deny more attempts when lag starts building.
 
 ### Special spawn bonuses
 
-Some spawns are more gameplay-important than others.
-APTweaks can give controlled bonus room to types such as:
+Some spawns are more gameplay-important than others. APTweaks can give controlled bonus room to
+types such as:
 
 - `chunk_generation`
 - `event`
@@ -145,8 +143,8 @@ This helps keep the world feeling alive without letting everything scale equally
 
 ### Spawn presets
 
-Spawn presets let you describe behavior for whole mods, entity groups, or specific entities.
-They can:
+Spawn presets let you describe behavior for whole mods, entity groups, or specific entities. They
+can:
 
 - allow or deny entity lists
 - set per-player, per-world, per-server, and per-chunk limits
@@ -154,10 +152,9 @@ They can:
 - restrict rules by dimension
 - add compatibility-oriented tracking or exclusion hints
 
-You do not need to understand every field on day one.
-For most servers, the important part is knowing that presets are where the detailed mob behavior
-lives.
-If you want to edit them safely, use [Spawn Presets](SpawnPresets).
+You do not need to understand every field on day one. For most servers, the important part is
+knowing that presets are where the detailed mob behavior lives. If you want to edit them safely,
+use [Spawn Presets](SpawnPresets).
 
 ## 6. Useful commands 🔧
 

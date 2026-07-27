@@ -5,8 +5,8 @@
 > large rewrites.
 
 Spawn presets are JSON files that let you tune mob behavior more precisely than `spawn.cfg` alone.
-They are the main tool for modpack developers and server owners who want per-mod or per-entity
-spawn control.
+They are the main tool for modpack developers and server owners who want per-mod or per-entity spawn
+control.
 
 ## Where presets are loaded from
 
@@ -15,13 +15,13 @@ APTweaks reads spawn presets from:
 - `config/adaptive_performance_tweaks/spawn_presets/`
 - `data/<namespace>/aptweaks/spawn_presets/`
 
-Use the config folder for server-local presets.
-Use datapack locations when you want the rules to ship with a world or pack.
+Use the config folder for server-local presets. Use datapack locations when you want the rules to
+ship with a world or pack.
 
 ## Precedence and override rules
 
-Spawn presets do not override each other just because they come from a different location.
-What matters first is the match and then the `priority` value.
+Spawn presets do not override each other just because they come from a different location. What
+matters first is the match and then the `priority` value.
 
 - Higher `priority` wins over lower `priority`
 - If two presets target the same entities and dimensions, set an explicit higher priority on the one
@@ -64,8 +64,7 @@ Workflow:
 
 ### `mod_id`
 
-Sets the main namespace the preset is about.
-It also lets shorter entity names expand automatically.
+Sets the main namespace the preset is about. It also lets shorter entity names expand automatically.
 
 Example:
 With `"mod_id": "alexsmobs"`, an entry like `"bone_serpent"` becomes
@@ -73,14 +72,13 @@ With `"mod_id": "alexsmobs"`, an entry like `"bone_serpent"` becomes
 
 ### `priority`
 
-Controls which matching preset wins when more than one applies.
-Use a higher number for more specific or more important rules.
+Controls which matching preset wins when more than one applies. Use a higher number for more
+specific or more important rules.
 
 ### `replace`
 
 This field is currently parsed and kept in the data model, but the current 12.x matching behavior is
-still driven by priority and match scope.
-For now, treat `priority` as the real override mechanism.
+still driven by priority and match scope. For now, treat `priority` as the real override mechanism.
 
 ### `dimensions`
 
@@ -92,18 +90,18 @@ Optional dimension filter object.
 
 ### `entities.allow_list`
 
-Explicitly lists the entities this preset should handle.
-Useful when you only want to target a few specific mobs.
+Explicitly lists the entities this preset should handle. Useful when you only want to target a few
+specific mobs.
 
 ### `entities.deny_list`
 
-Explicitly denies listed entities.
-Useful when you want a preset to block one or more known problem entities.
+Explicitly denies listed entities. Useful when you want a preset to block one or more known problem
+entities.
 
 ### `load_factors`
 
-Scales the configured limits by server load level.
-Lower values mean stricter limits as the server gets busier.
+Scales the configured limits by server load level. Lower values mean stricter limits as the server
+gets busier.
 
 Default-style example:
 
@@ -130,14 +128,14 @@ Entity Tracking Report that APTweaks writes on every server start or `/reload`:
 adaptive_performance_tweaks/reports/entity_tracking_report.json
 ```
 
-Use it to verify that your tracking presets loaded (`manual_namespaces`, `manual_entity_ids`) and
-to find mods that still need a preset (`unknown_namespaces`).
+Use it to verify that your tracking presets loaded (`manual_namespaces`, `manual_entity_ids`) and to
+find mods that still need a preset (`unknown_namespaces`).
 See [Troubleshooting](Troubleshooting#entity-tracking-report-) for a full field guide.
 
 For simple tracking-only presets, the shipped files under `mods/excluded/...` use a flat top-level
-structure with `mode`, `category`, `reason`, and optional `entity_ids`.
-Nested `tracking: { ... }` blocks are still supported by the loader, but the flat form is the
-preferred style for new tracking-only presets.
+structure with `mode`, `category`, `reason`, and optional `entity_ids`. Nested `tracking: { ... }`
+blocks are still supported by the loader, but the flat form is the preferred style for new
+tracking-only presets.
 
 Common `tracking.mode` values:
 
@@ -227,8 +225,8 @@ ordinary mob pressure.
 ## Example 4: local config preset file
 
 If you want a server-local rule, place a file such as
-`config/adaptive_performance_tweaks/spawn_presets/my_pack/protect_companions.json` with content
-like this:
+`config/adaptive_performance_tweaks/spawn_presets/my_pack/protect_companions.json` with content like
+this:
 
 ```json
 {
@@ -269,6 +267,5 @@ Use this when only some entities of a mod are sensitive and the rest should stil
 
 ## Sizing note
 
-The fallback spawn defaults are tuned for about 4 players.
-If your server is larger, raise per-player and per-world limits before assuming the preset system is
-too strict.
+The fallback spawn defaults are tuned for about 4 players. If your server is larger, raise
+per-player and per-world limits before assuming the preset system is too strict.

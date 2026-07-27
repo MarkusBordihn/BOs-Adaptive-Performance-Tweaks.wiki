@@ -44,8 +44,8 @@ Treat the following as legacy guidance unless it is clearly marked otherwise:
 1. Remove all old 11.x APTweaks jars from `mods/`.
 2. Install 12.x via
    the [CurseForge](https://www.curseforge.com/minecraft/mc-mods/adaptive-performance-tweaks)
-   or [Modrinth](https://modrinth.com/mod/adaptive-performance-tweaks) launcher.
-   Manual install: download the 12.x jar for your loader and place it in `mods/`.
+   or [Modrinth](https://modrinth.com/mod/adaptive-performance-tweaks) launcher. Manual install:
+   download the 12.x jar for your loader and place it in `mods/`.
 3. Start once so the new config files are generated.
 4. Review the new config files manually instead of expecting a direct 1:1 migration.
 
@@ -60,7 +60,6 @@ Spawn preset locations:
 
 ## Why update the wiki now?
 
-Because the structure users see in the code, config files, commands, and changelog is already a
-12.x structure.
-Keeping old module-era wording in the current docs makes installation, support, and modpack setup
-more confusing than the alpha label itself.
+Because the structure users see in the code, config files, commands, and changelog is already a 12.x
+structure. Keeping old module-era wording in the current docs makes installation, support, and
+modpack setup more confusing than the alpha label itself.

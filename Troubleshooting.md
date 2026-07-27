@@ -4,9 +4,8 @@
 > Old 11.x jars, copied legacy configs, or outside guides from **2025 or earlier** are common
 > reasons for confusion.
 
-This page focuses on practical checks first.
-Most APTweaks issues are easier to understand once you confirm the current version, config path,
-and active feature set.
+This page focuses on practical checks first. Most APTweaks issues are easier to understand once you
+confirm the current version, config path, and active feature set.
 
 ## First checks ✅
 
@@ -61,9 +60,9 @@ APTweaks writes a diagnostic file after each server start or `/reload`:
 adaptive_performance_tweaks/reports/entity_tracking_report.json
 ```
 
-This file is the fastest way to check whether an entity from a mod is being handled correctly.
-The report shows which mods are tracked, auto-excluded, manually excluded, or still unknown.
-In large modpacks it can be quite detailed.
+This file is the fastest way to check whether an entity from a mod is being handled correctly. The
+report shows which mods are tracked, auto-excluded, manually excluded, or still unknown. In large
+modpacks it can be quite detailed.
 
 For a full field guide, common scenarios, and examples see
 **[Entity Tracking Report](EntityTrackingReport)**.
@@ -71,12 +70,12 @@ For a full field guide, common scenarios, and examples see
 Quick reference:
 
 - `unknown_namespaces`: mods with no preset yet, using global fallback limits
-- `auto_excluded_namespaces` / `auto_excluded_entity_ids`: detected as non-mob automatically;
-  use `protect_namespace` / `protect_entity` if incorrect
+- `auto_excluded_namespaces` / `auto_excluded_entity_ids`: detected as non-mob automatically; use
+  `protect_namespace` / `protect_entity` if incorrect
 - `manual_namespaces` / `manual_entity_ids`: verify your presets loaded here after `/reload`
 
-The report is written in the background and may appear a few seconds after startup.
-Controlled by `writeEntityTrackingReport` in `core.cfg`.
+The report is written in the background and may appear a few seconds after startup. Controlled by
+`writeEntityTrackingReport` in `core.cfg`.
 
 ## How to collect useful debug information 🧾
 
@@ -88,11 +87,12 @@ Controlled by `writeEntityTrackingReport` in `core.cfg`.
 5. Disable debug logging afterwards:
    `/aptweaks debug spawn false`
 6. Share the relevant `latest.log` or `debug.log` section together with:
-    - loader
-    - mod version
-    - Minecraft version
-    - other overlapping optimization mods
-    - the feature or preset you were changing
+
+- loader
+- mod version
+- Minecraft version
+- other overlapping optimization mods
+- the feature or preset you were changing
 
 ## Common issue: performance did not improve
 
@@ -123,15 +123,14 @@ Possible reasons:
 What to do:
 
 1. Review `spawn.cfg`.
-2. Check server-local and datapack spawn presets.
-   Use [Spawn Presets](SpawnPresets) if you need the JSON field guide.
+2. Check server-local and datapack spawn presets. Use [Spawn Presets](SpawnPresets) if you need the
+   JSON field guide.
 3. Increase fallback limits gradually instead of making huge jumps.
 4. Re-test with `/aptweaks stats` after the change.
 
 ## Common issue: no old config values seem to apply
 
-That is usually a migration misunderstanding.
-12.x uses the current config folder:
+That is usually a migration misunderstanding. 12.x uses the current config folder:
 
 - `config/adaptive_performance_tweaks/`
 
@@ -147,8 +146,8 @@ Overlaps are common in these areas:
 - XP orb merging
 - dynamic distance control
 
-If two mods try to solve the same problem, results can become harder to read.
-For clean testing, temporarily disable overlapping features and benchmark again.
+If two mods try to solve the same problem, results can become harder to read. For clean testing,
+temporarily disable overlapping features and benchmark again.
 
 ## Common issue: chunk exploration still causes lag
 

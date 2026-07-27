@@ -1,13 +1,12 @@
 # Entity Tracking Report 📄
 
-The Entity Tracking Report is a JSON diagnostic file APTweaks writes on every server start and
-every `/reload`.
-It shows exactly which mods and entities APTweaks is tracking, which ones it has automatically
-excluded, which ones are excluded by manual spawn presets, and which ones it has not seen a rule
-for yet.
+The Entity Tracking Report is a JSON diagnostic file APTweaks writes on every server start and every
+`/reload`. It shows exactly which mods and entities APTweaks is tracking, which ones it has
+automatically excluded, which ones are excluded by manual spawn presets, and which ones it has not
+seen a rule for yet.
 
-In heavy modpacks the file can easily list dozens of mods and hundreds of entity types.
-This page walks through each section so you know what to look for.
+In heavy modpacks the file can easily list dozens of mods and hundreds of entity types. This page
+walks through each section so you know what to look for.
 
 ## Location
 
@@ -21,14 +20,13 @@ Examples:
 - **Single-player / CurseForge:**
   `G:\CurseForge\Minecraft\Instances\<Pack Name>\adaptive_performance_tweaks\reports\entity_tracking_report.json`
 
-The file is written in the background a few seconds after the server finishes loading,
-so it may not appear instantly.
+The file is written in the background a few seconds after the server finishes loading, so it may not
+appear instantly.
 
 ## Enable / disable
 
-Controlled by `writeEntityTrackingReport` in `config/adaptive_performance_tweaks/core.cfg`.
-Default: `true`.
-Set it to `false` if you do not want the file to be written at all.
+Controlled by `writeEntityTrackingReport` in `config/adaptive_performance_tweaks/core.cfg`. Default:
+`true`. Set it to `false` if you do not want the file to be written at all.
 
 ## Full structure overview
 
@@ -63,23 +61,23 @@ Example:
 
 ```json
 "manual_namespaces": {
-"easy_npc": {
-"mode": "protect_namespace",
-"category": "managed_living",
-"reason": "EasyNPC entities are server-managed and must not be cleaned up."
-},
-"framedblocks": {
-"mode": "exclude_namespace",
-"category": "technical",
-"reason": "Framed Blocks uses living entity types for structure blocks only."
-}
+  "easy_npc": {
+    "mode": "protect_namespace",
+    "category": "managed_living",
+    "reason": "EasyNPC entities are server-managed and must not be cleaned up."
+  },
+  "framedblocks": {
+    "mode": "exclude_namespace",
+    "category": "technical",
+    "reason": "Framed Blocks uses living entity types for structure blocks only."
+  }
 }
 ```
 
 **What to check here:**
-Your own spawn presets should appear here after a `/reload` or restart.
-If a namespace you configured is missing, the preset file did not load. Check the file path,
-JSON syntax, and that `"template": true` has been removed.
+Your own spawn presets should appear here after a `/reload` or restart. If a namespace you
+configured is missing, the preset file did not load. Check the file path, JSON syntax, and that
+`"template": true` has been removed.
 
 ---
 
@@ -94,11 +92,11 @@ Example:
 
 ```json
 "manual_entity_ids": {
-"alexsmobs:fly": {
-"mode": "exclude_entity",
-"category": "world_effect",
-"reason": "Fly entities are ambient effects, not tracked mobs."
-}
+  "alexsmobs:fly": {
+    "mode": "exclude_entity",
+    "category": "world_effect",
+    "reason": "Fly entities are ambient effects, not tracked mobs."
+  }
 }
 ```
 
@@ -110,26 +108,25 @@ instead of the whole namespace.
 
 ## Section: `auto_excluded_namespaces`
 
-Namespaces that APTweaks automatically identified as non-mob during startup by analyzing the
-entity registry.
-A namespace is auto-excluded when all (or almost all) of its registered entity types fall into
-miscellaneous categories: projectiles, particles, vehicles, technical blocks registered as
+Namespaces that APTweaks automatically identified as non-mob during startup by analyzing the entity
+registry. A namespace is auto-excluded when all (or almost all) of its registered entity types fall
+into miscellaneous categories: projectiles, particles, vehicles, technical blocks registered as
 entities, etc.
 
 Example:
 
 ```json
 "auto_excluded_namespaces": [
-"botania",
-"create",
-"mekanism",
-"pneumaticcraft"
+  "botania",
+  "create",
+  "mekanism",
+  "pneumaticcraft"
 ]
 ```
 
 **What to check here:**
-If a mod that adds real mobs ended up here, APTweaks classified all of its entity types as misc.
-Fix this with a `protect_namespace` preset:
+If a mod that adds real mobs ended up here, APTweaks classified all of its entity types as misc. Fix
+this with a `protect_namespace` preset:
 
 ```json
 {
@@ -152,10 +149,10 @@ Example:
 
 ```json
 "auto_excluded_entity_ids": [
-"minecraft:area_effect_cloud",
-"minecraft:item_frame",
-"alexsmobs:fly",
-"ars_nouveau:drygmy_entity"
+  "minecraft:area_effect_cloud",
+  "minecraft:item_frame",
+  "alexsmobs:fly",
+  "ars_nouveau:drygmy_entity"
 ]
 ```
 
@@ -167,54 +164,50 @@ If a specific living mob is incorrectly listed here, protect it with a `protect_
 ## Section: `mixed_namespaces`
 
 Namespaces where some entity types are tracked as mobs and others have been excluded (either
-automatically or manually).
-This is the normal state for large mods that include both living creatures and technical/effect
-entities.
+automatically or manually). This is the normal state for large mods that include both living
+creatures and technical/effect entities.
 
 Example:
 
 ```json
 "mixed_namespaces": [
-"alexsmobs",
-"ars_nouveau",
-"irons_spellbooks"
+  "alexsmobs",
+  "ars_nouveau",
+  "irons_spellbooks"
 ]
 ```
 
 **What to check here:**
-Mixed namespaces are usually fine.
-If the split looks wrong (e.g. a hostile mob is in `auto_excluded_entity_ids` while ambient
-particles of the same mod are tracked), use the `namespace_profiles` section to see the full
-per-entity breakdown.
+Mixed namespaces are usually fine. If the split looks wrong (e.g. a hostile mob is in
+`auto_excluded_entity_ids` while ambient particles of the same mod are tracked), use the
+`namespace_profiles` section to see the full per-entity breakdown.
 
 ---
 
 ## Section: `unknown_namespaces`
 
-Namespaces APTweaks has seen entity registrations for but that have no manual preset and were
-not fully auto-excluded.
-Entities from these mods still work and are limited by the global fallback values in `spawn.cfg`,
-but no targeted rule applies.
+Namespaces APTweaks has seen entity registrations for but that have no manual preset and were not
+fully auto-excluded. Entities from these mods still work and are limited by the global fallback
+values in `spawn.cfg`, but no targeted rule applies.
 
-In large modpacks this list can be long.
-That is normal. APTweaks ships with presets for many common mods, and anything not in the
-shipped set will appear here until you (or a future update) adds a preset.
+In large modpacks this list can be long. That is normal. APTweaks ships with presets for many common
+mods, and anything not in the shipped set will appear here until you (or a future update) adds a
+preset.
 
 Example:
 
 ```json
 "unknown_namespaces": [
-"dungeons_arise",
-"farmersdelight",
-"naturalist",
-"quark"
+  "dungeons_arise",
+  "farmersdelight",
+  "naturalist",
+  "quark"
 ]
 ```
 
 **What to check here:**
-This is the most actionable section for modpack developers and server owners.
-Mods in this list that add many mobs (dungeon mods, creature mods) are good candidates for a
-custom spawn preset.
+This is the most actionable section for modpack developers and server owners. Mods in this list that
+add many mobs (dungeon mods, creature mods) are good candidates for a custom spawn preset.
 See [Spawn Presets](SpawnPresets) for templates and examples.
 
 Priority order for new presets: start with the mods in `unknown_namespaces` that show the highest
@@ -224,8 +217,8 @@ entity counts in `namespace_profiles`.
 
 ## Section: `namespace_profiles`
 
-The most detailed section.
-One entry per registered namespace, showing how APTweaks classified all of its entity types.
+The most detailed section. One entry per registered namespace, showing how APTweaks classified all
+of its entity types.
 
 | Field                   | Meaning                                                               |
 |-------------------------|-----------------------------------------------------------------------|
@@ -239,28 +232,28 @@ Example:
 
 ```json
 "namespace_profiles": {
-"alexsmobs": {
-"total_entity_types": 15,
-"non_misc_entity_types": 14,
-"misc_entity_ids": [
-"alexsmobs:fly"
-],
-"all_types_misc": false,
-"mixed_types": true
-},
-"create": {
-"total_entity_types": 9,
-"non_misc_entity_types": 0,
-"misc_entity_ids": [
-"create:contraption",
-"create:stationary_contraption",
-"create:super_glue",
-"create:gantry_contraption",
-"create:elevator_contraption"
-],
-"all_types_misc": true,
-"mixed_types": false
-}
+  "alexsmobs": {
+    "total_entity_types": 15,
+    "non_misc_entity_types": 14,
+    "misc_entity_ids": [
+      "alexsmobs:fly"
+    ],
+    "all_types_misc": false,
+    "mixed_types": true
+  },
+  "create": {
+    "total_entity_types": 9,
+    "non_misc_entity_types": 0,
+    "misc_entity_ids": [
+      "create:contraption",
+      "create:stationary_contraption",
+      "create:super_glue",
+      "create:gantry_contraption",
+      "create:elevator_contraption"
+    ],
+    "all_types_misc": true,
+    "mixed_types": false
+  }
 }
 ```
 
@@ -276,12 +269,12 @@ detection.
 
 ### An entity from a mod is not being limited
 
-1. Find the mod's namespace in `unknown_namespaces`: no preset covers it yet.
-   Add a spawn preset with per-world and per-player limits.
-2. Find the entity in `auto_excluded_entity_ids`: APTweaks classified it as non-mob.
-   Add a `protect_entity` preset to force tracking.
-3. Find the whole namespace in `auto_excluded_namespaces`: all types were flagged as misc.
-   Add a `protect_namespace` preset.
+1. Find the mod's namespace in `unknown_namespaces`: no preset covers it yet. Add a spawn preset
+   with per-world and per-player limits.
+2. Find the entity in `auto_excluded_entity_ids`: APTweaks classified it as non-mob. Add a
+   `protect_entity` preset to force tracking.
+3. Find the whole namespace in `auto_excluded_namespaces`: all types were flagged as misc. Add a
+   `protect_namespace` preset.
 
 ### A preset I added is not showing up
 
@@ -299,7 +292,6 @@ detection.
 
 ### The unknown_namespaces list is very long
 
-That is expected in large modpacks.
-The global fallback limits in `spawn.cfg` still apply to all of them.
-Work through the list starting with mods that show the highest `total_entity_types` counts in
+That is expected in large modpacks. The global fallback limits in `spawn.cfg` still apply to all of
+them. Work through the list starting with mods that show the highest `total_entity_types` counts in
 `namespace_profiles`. Those mods have the most potential spawn pressure.

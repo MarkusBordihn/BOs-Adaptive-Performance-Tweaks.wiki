@@ -8,8 +8,8 @@ which other optimization mods are already installed.
 
 ## What the benchmark does
 
-The benchmark no longer measures just one long baseline phase and one long active phase.
-It now runs a **scenario suite** in two clean blocks:
+The benchmark no longer measures just one long baseline phase and one long active phase. It now runs
+a **scenario suite** in two clean blocks:
 
 1. `Baseline General`
 2. `Baseline Exploration`
@@ -25,8 +25,8 @@ It now runs a **scenario suite** in two clean blocks:
 12. `Active Entities`
 13. `Active Recovery`
 
-Baseline keeps APTweaks features disabled for the whole block.
-Active restores the configured feature state for the whole block.
+Baseline keeps APTweaks features disabled for the whole block. Active restores the configured
+feature state for the whole block.
 
 This avoids direct carry-over between scenarios where item merges, XP clustering, spawn limits,
 tracking state, or movement throttling would otherwise distort the next comparison.
@@ -42,8 +42,8 @@ tracking state, or movement throttling would otherwise distort the next comparis
 | Entities    | Generic living entity pressure with a safe default test mob |
 | Recovery    | How quickly the server settles after cleanup                |
 
-Setup, cleanup, and settle time are **not** counted as measurement time.
-Only the actual scenario measurement windows feed the report.
+Setup, cleanup, and settle time are **not** counted as measurement time. Only the actual scenario
+measurement windows feed the report.
 
 ## Main commands
 
@@ -106,8 +106,8 @@ That means the default `240s` block becomes:
 - `Entities = 27s`
 - `Recovery = 27s`
 
-If you choose a custom suite duration, APTweaks scales the same ratio automatically.
-It also rejects suite times that would make the scenarios too short to be useful.
+If you choose a custom suite duration, APTweaks scales the same ratio automatically. It also rejects
+suite times that would make the scenarios too short to be useful.
 
 For `start scenario <id> <seconds>`, the time applies directly to that one scenario per block.
 
@@ -122,10 +122,10 @@ For `start scenario <id> <seconds>`, the time applies directly to that one scena
 7. Run `/aptweaks benchmark` afterwards if you want the last saved result path again.
 
 Practical note:
-APTweaks uses the nearby surface as the benchmark origin, not your current flight height.
-That prevents entity scenarios from spawning far in the air if you confirm the benchmark while
-flying. For the most representative results, still start the benchmark near the area or terrain you
-actually want to measure.
+APTweaks uses the nearby surface as the benchmark origin, not your current flight height. That
+prevents entity scenarios from spawning far in the air if you confirm the benchmark while flying.
+For the most representative results, still start the benchmark near the area or terrain you actually
+want to measure.
 
 If you want to inspect one area in isolation, use the scenario mode instead of the full suite.
 
@@ -148,16 +148,15 @@ Use a single scenario when you already know the suspected bottleneck:
 
 ## How to interpret the report
 
-The report is a single summary file in the benchmark output directory.
-It contains:
+The report is a single summary file in the benchmark output directory. It contains:
 
 - suite metadata and timing
 - scenario duration split
 - compact summary rows for each scenario
 - detailed baseline vs active sections per scenario
 
-The most important number is still **MSPT**.
-Lower MSPT means the server is spending less time per tick.
+The most important number is still **MSPT**. Lower MSPT means the server is spending less time per
+tick.
 
 The rest gives context:
 
@@ -189,5 +188,5 @@ Be careful with conclusions if:
 - players interfere with the run
 - the benchmark scenario does not resemble your real bottleneck
 
-One server can gain a lot from APTweaks while another gains only a little.
-The benchmark is there so you can replace assumptions with evidence.
+One server can gain a lot from APTweaks while another gains only a little. The benchmark is there so
+you can replace assumptions with evidence.

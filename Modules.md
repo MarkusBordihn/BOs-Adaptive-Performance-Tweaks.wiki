@@ -4,8 +4,8 @@
 > This page keeps the word "modules" because many players still search for it, but in 12.x these
 > are feature groups inside one shared mod, not separate downloads.
 
-This page explains what each feature group does in plain language.
-If you want installation help first, go to [How To Use](HowToUse).
+This page explains what each feature group does in plain language. If you want installation help
+first, go to [How To Use](HowToUse).
 
 ## Server Load Control ⚙️
 
@@ -94,8 +94,8 @@ from `minOptimizationLoadLevel`.
 
 Load-based simulation-distance changes step down one chunk at a time toward the configured target.
 Player-activity warmups still jump directly to their stronger temporary reduction. Recovery only
-happens below `NORMAL` load, and the feature will never raise simulation distance above the
-server's starting simulation-distance value.
+happens below `NORMAL` load, and the feature will never raise simulation distance above the server's
+starting simulation-distance value.
 
 ### Adaptive View Distance
 
@@ -288,11 +288,11 @@ Configuration key: `minOptimizationLoadLevel` in the respective feature config f
 
 Valid values: `auto`, `very_low`, `low`, `normal`, `medium`, `high`, `very_high`
 
-Semantics: the feature's optimization is active when `currentServerLoad >= configuredLevel`.
-Setting `very_low` effectively means "always on". Setting `very_high` means "only on extreme load".
+Semantics: the feature's optimization is active when `currentServerLoad >= configuredLevel`. Setting
+`very_low` effectively means "always on". Setting `very_high` means "only on extreme load".
 
-`auto` (default): each feature resolves to a recommended default. The table below lists the
-current AUTO defaults for features that actually expose `minOptimizationLoadLevel`.
+`auto` (default): each feature resolves to a recommended default. The table below lists the current
+AUTO defaults for features that actually expose `minOptimizationLoadLevel`.
 
 | Feature                      | AUTO default |
 |------------------------------|--------------|
@@ -310,8 +310,7 @@ measurements capture the full effect of all optimizations, regardless of current
 
 ### If you are a casual player
 
-Leave defaults alone first.
-APTweaks already does useful work before you change anything.
+Leave defaults alone first. APTweaks already does useful work before you change anything.
 
 ### If you run a server
 

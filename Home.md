@@ -9,11 +9,10 @@
 > There is no in-game config GUI yet, and larger servers will usually need spawn tuning beyond the
 > defaults.
 
-Adaptive Performance Tweaks (APTweaks) is a single optimization mod for Minecraft 1.20.1 that
-helps Minecraft's server side stay smooth under load.
-That includes dedicated servers, the integrated single-player server, and LAN-open worlds.
-It is designed to react automatically when the game gets busy, instead of forcing one permanent
-configuration for every situation.
+Adaptive Performance Tweaks (APTweaks) is a single optimization mod for Minecraft 1.20.1 that helps
+Minecraft's server side stay smooth under load. That includes dedicated servers, the integrated
+single-player server, and LAN-open worlds. It is designed to react automatically when the game gets
+busy, instead of forcing one permanent configuration for every situation.
 
 ## Who is this for? 👥
 
@@ -26,9 +25,8 @@ configuration for every situation.
 
 ## What changed in 12.x? 🔄
 
-12.x replaces the old separate-module layout with one unified mod.
-That means one version line, one shared config folder, one command surface, and one main
-documentation set.
+12.x replaces the old separate-module layout with one unified mod. That means one version line, one
+shared config folder, one command surface, and one main documentation set.
 
 ## Start here 🚀
 
@@ -51,9 +49,8 @@ documentation set.
 
 ## What APTweaks does not replace 🧭
 
-APTweaks is not a magic fix for every kind of lag.
-If your problems come from redstone logic, storage issues, a broken mod, or corrupted world data,
-you may still need other investigation tools.
+APTweaks is not a magic fix for every kind of lag. If your problems come from redstone logic,
+storage issues, a broken mod, or corrupted world data, you may still need other investigation tools.
 
 ## Main locations 📁
 
