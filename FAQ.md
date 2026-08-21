@@ -94,6 +94,33 @@ APTweaks tries to handle these conflicts automatically: features set to `auto` w
 overlapping mods at startup and disable themselves, logging a warning so you know what was turned
 off and why. Forcing a feature to `true` bypasses this safety net.
 
+Because a mod list can never be complete, APTweaks also watches the view and simulation distance at
+runtime. If another mod or plugin changes one of them while the matching feature is active, a
+warning is logged once telling you which feature to disable. Mods that only change the distance per
+dimension cannot be detected this way, because Minecraft does not expose that value.
+
+## Which mods should I use together with APTweaks?
+
+APTweaks lowers what the **server** has to simulate. It does not extend what you can **see**, and a
+reduced server view distance shortens your horizon. Two client-side mods fix exactly that:
+
+- [Farsight](https://www.curseforge.com/minecraft/mc-mods/farsight) for Forge, NeoForge and Fabric
+- [Bobby](https://modrinth.com/project/M08ruV16) for Fabric
+
+Both keep already visited chunks in the client cache beyond the server distance. They complement
+APTweaks instead of replacing it: APTweaks takes work off the server, Farsight and Bobby keep the
+view long.
+
+Safe to combine on the server side, because they speed up different work:
+[Krypton](https://modrinth.com/mod/krypton) (networking),
+[C2ME](https://modrinth.com/mod/c2me-fabric) and [Noisium](https://modrinth.com/mod/noisium)
+(chunk generation) and [ServerCore](https://modrinth.com/mod/servercore).
+
+Do not combine with [Dynamic View](https://www.curseforge.com/minecraft/mc-mods/dynview)
+(`dynview`). It adjusts view and simulation distance under load just like APTweaks, so both would
+fight over the same value. With `feature.adaptive_view_distance=auto` APTweaks steps aside
+automatically.
+
 ## How do I see what APTweaks is doing?
 
 Useful commands:

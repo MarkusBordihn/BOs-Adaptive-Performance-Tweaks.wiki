@@ -97,6 +97,17 @@ Usually more advanced or more situational:
 Those advanced features are useful, but they are better treated as opt-in safety valves when you
 have a specific reason to enable them.
 
+If you enable Adaptive View Distance, two settings in `view_distance.cfg` control how noticeable it
+is for players:
+
+- `loginWarmupReductionMax` limits how many chunks a login or teleport may remove at once. Raise it
+  for a stronger effect during login bursts, lower it for a calmer view.
+- `preventClientChunkReload` keeps the chunk radius announced to clients constant, so a reduction
+  does not make clients rebuild all visible chunks. Leave it enabled unless you want clients to
+  shrink their render distance along with the server.
+
+`sim_distance.cfg` has `loginWarmupReductionMax` as well, with a lower default.
+
 ## 5. Understanding the spawn system 👻
 
 Spawn control is the most important and most flexible part of APTweaks 12.x.

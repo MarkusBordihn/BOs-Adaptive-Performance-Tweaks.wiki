@@ -158,6 +158,21 @@ APTweaks can help, but the right feature depends on the cause.
 - If the issue is expensive chunk generation itself, consider `chunk_gen_throttle.cfg`
 - If visible area cost is the bigger problem, consider `view_distance.cfg`
 
+## Common issue: chunks reload or flicker while walking or after login
+
+Every change of the view distance used to make the client rebuild all visible chunks, and a login or
+teleport lowered the distance all the way down to `viewDistanceMin`. Two settings in
+`view_distance.cfg` now keep that quiet:
+
+- `loginWarmupReductionMax` limits how many chunks a login or teleport warmup may remove at once, by
+  default 3. `sim_distance.cfg` has the same setting with a default of 2. A very large value
+  restores the old behavior of using the full range.
+- `preventClientChunkReload=true` keeps the chunk radius announced to clients at its original value,
+  so a reduction no longer forces a client-side rebuild. Set it to `false` for the old behavior.
+
+Clients keep more chunks in memory while the server distance is reduced, which is the same tradeoff
+as with Farsight or Bobby.
+
 ## Common issue: I changed a file but nothing changed in-game
 
 Possible reasons:
